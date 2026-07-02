@@ -1,0 +1,16 @@
+# Dependencies (the app has none, but never commit these)
+node_modules/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# C++ engine build output
+engine/cpp/build/
+
+# Large / unlicensed media — drop your OWN licensed or royalty-free clip here.
+# The dev clip was a watermarked stock preview and must not be redistributed.
+client/assets/winter-road-highway.mp4
+client/assets/*.mov

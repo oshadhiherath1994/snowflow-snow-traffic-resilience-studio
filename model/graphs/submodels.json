@@ -1,0 +1,150 @@
+{
+  "title": "Relationships among Sub-models",
+  "width": 1240,
+  "height": 880,
+  "nodes": [
+    {
+      "id": "climate_weather",
+      "label": "Climate & Weather",
+      "color": "#3b82f6",
+      "x": 620,
+      "y": 210
+    },
+    {
+      "id": "road_surface",
+      "label": "Road Surface & Infrastructure",
+      "color": "#0ea5e9",
+      "x": 853.8,
+      "y": 325
+    },
+    {
+      "id": "traffic_exposure",
+      "label": "Traffic & Exposure",
+      "color": "#22c55e",
+      "x": 853.8,
+      "y": 555
+    },
+    {
+      "id": "accident_risk_safety",
+      "label": "Accident Risk & Safety",
+      "color": "#ef4444",
+      "x": 620,
+      "y": 670
+    },
+    {
+      "id": "prevention_logistics",
+      "label": "Prevention & Logistics",
+      "color": "#a855f7",
+      "x": 386.2,
+      "y": 555
+    },
+    {
+      "id": "economic_consequence",
+      "label": "Economy & Consequence",
+      "color": "#f59e0b",
+      "x": 386.2,
+      "y": 325
+    }
+  ],
+  "edges": [
+    {
+      "from": "climate_weather",
+      "to": "accident_risk_safety",
+      "polarity": "+",
+      "weight": 3,
+      "detail": "2 reinforcing / 1 opposing link(s)"
+    },
+    {
+      "from": "climate_weather",
+      "to": "road_surface",
+      "polarity": "-",
+      "weight": 5,
+      "detail": "2 reinforcing / 3 opposing link(s)"
+    },
+    {
+      "from": "economic_consequence",
+      "to": "climate_weather",
+      "polarity": "+",
+      "weight": 1,
+      "detail": "1 reinforcing / 0 opposing link(s)"
+    },
+    {
+      "from": "economic_consequence",
+      "to": "accident_risk_safety",
+      "polarity": "+",
+      "weight": 2,
+      "detail": "2 reinforcing / 0 opposing link(s)"
+    },
+    {
+      "from": "accident_risk_safety",
+      "to": "economic_consequence",
+      "polarity": "+",
+      "weight": 2,
+      "detail": "1 reinforcing / 1 opposing link(s)"
+    },
+    {
+      "from": "road_surface",
+      "to": "accident_risk_safety",
+      "polarity": "+",
+      "weight": 5,
+      "detail": "3 reinforcing / 2 opposing link(s)"
+    },
+    {
+      "from": "economic_consequence",
+      "to": "road_surface",
+      "polarity": "+",
+      "weight": 1,
+      "detail": "1 reinforcing / 0 opposing link(s)"
+    },
+    {
+      "from": "traffic_exposure",
+      "to": "accident_risk_safety",
+      "polarity": "+",
+      "weight": 1,
+      "detail": "1 reinforcing / 0 opposing link(s)"
+    },
+    {
+      "from": "economic_consequence",
+      "to": "prevention_logistics",
+      "polarity": "+",
+      "weight": 1,
+      "detail": "1 reinforcing / 0 opposing link(s)"
+    },
+    {
+      "from": "accident_risk_safety",
+      "to": "prevention_logistics",
+      "polarity": "-",
+      "weight": 2,
+      "detail": "0 reinforcing / 2 opposing link(s)"
+    },
+    {
+      "from": "road_surface",
+      "to": "prevention_logistics",
+      "polarity": "+",
+      "weight": 2,
+      "detail": "2 reinforcing / 0 opposing link(s)"
+    },
+    {
+      "from": "prevention_logistics",
+      "to": "road_surface",
+      "polarity": "+",
+      "weight": 2,
+      "detail": "1 reinforcing / 1 opposing link(s)"
+    },
+    {
+      "from": "prevention_logistics",
+      "to": "accident_risk_safety",
+      "polarity": "-",
+      "weight": 3,
+      "detail": "1 reinforcing / 2 opposing link(s)"
+    }
+  ],
+  "descriptions": {
+    "climate_weather": "Generates the exogenous and slowly-endogenous winter forcing: long-run Climate Change state (fed by transport GHG and climate economic damage per macro CLD) plus seasonal weather drivers Snowfall, Temperature, Wind Speed that the dataset and Hong&Yun(2024)/Wang(2024)/Zischg(2005) use to drive road-surface state. Maps to authoritative node Climate Change.",
+    "road_surface": "Converts weather into the physical road-surface state: Snow Height on road/shoulder, road-surface friction (mu), black-ice mass, and aggregate Road condition index. This is the winter physics layer absent from the macro CLD, supplied by Hong&Yun black-ice chain and Wang(2024) friction regimes. Feeds Infrastructure condition and the accident-risk engine.",
+    "traffic_exposure": "Demand/exposure layer: Population and Economy drive VMT and Traffic Congestion; Climate Change suppresses VMT via trip cancellation. Determines how many vehicle-km are exposed to the hazard. Maps to authoritative nodes VMT, Population, Economy, plus the De Silva fleet/ownership template for winter-equipped vehicle share.",
+    "accident_risk_safety": "Core quantified engine. Combines the dataset regression (Snowfall, Vehicle Speed, Side Clearance, Road condition, Temperature strongest) with Du(2026) car-following kinematics (TTC, TH, TTS, Des -> safety degree) and Wang(2024) sideslip/rollover thresholds to produce per-trip Accident Risk and a 0-100 Safety Level, then accidents. Maps to authoritative nodes Driver contribution, Vehicle conditions, Accidents.",
+    "prevention_logistics": "Disaster-prevention operations: salt/de-icer inventory, plow/salt-truck dispatch, dynamic speed-limit setting, warning dissemination, and road closure - all triggered by hazard/safety signals. Supplied by Zhang(2021) material-delivery loop, Huling&Miles(2015) finite-resource depletion, Zischg(2005) closure loop, Wang(2024) dynamic speed model, Hong&Yun warning lever. Funded by Economy.",
+    "economic_consequence": "Monetizes outcomes and closes the macro economy loops: crash costs (fatality/injury/PDO from Alirezaei 2017), congestion cost, climate damage, and the safety/maintenance budget that funds prevention, vehicle safety and infrastructure. Maps to authoritative node Economy and loops R1/R2/B3."
+  }
+}

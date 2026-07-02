@@ -1,0 +1,1144 @@
+{
+  "sources": [
+    "Kizito, A., & Semwanga, A. R. (2020). \"Modeling the Complexity of Road Accidents Prevention: A System Dynamics Approach.\" International Journal of System Dynamics Applications (IJSDA), Vol. 9, Issue 2 (April-June 2020), pp. 24-41. DOI: 10.4018/IJSDA.2020040102. IGI Global.",
+    "Zhang, G.-S., Shen, X.-Y., Hua, J., Zhao, J.-W., & Liu, H.-X. (2021). \"System Dynamics Modelling for Dynamic Emergency Response to Accidents Involving Transport of Dangerous Goods by Road.\" Journal of Advanced Transportation, Vol. 2021, Article ID 2474784, 13 pages. https://doi.org/10.1155/2021/2474784",
+    "Du X., Jiang C., Cai Y., Wang Z., Li H. (2026). \"Modeling and Simulation Analysis of Intelligent Vehicle Operating Safety State on Icy and Snowy Roads Based on Car-Following Theory.\" Advanced Control for Applications: Engineering and Industrial Systems, 8:e70044. DOI 10.1002/adc2.70044. Northeast Forestry University, Harbin, China; Chery Automobile Co.",
+    "Kizito, A. & Semwanga, A. R. (2020). \"Modeling the Complexity of Road Accidents Prevention: A System Dynamics Approach.\" International Journal of System Dynamics Applications (IJSDA), Vol. 9, Issue 2, April-June 2020, pp. 24-41. DOI: 10.4018/IJSDA.2020040102. NOTE: The supplied file (filename atmosphere-16-00978-v3.pdf) does NOT contain an MDPI Atmosphere article; the extracted text is entirely this IJSDA road-accidents paper. There is NO snow/ice/winter/atmosphere content in the actual document.",
+    "Alirezaei, M.; Onat, N.C.; Tatari, O.; Abdel-Aty, M. (2017). \"The Climate Change-Road Safety-Economy Nexus: A System Dynamics Approach to Understanding Complex Interdependencies.\" Systems 2017, 5(1), 6; doi:10.3390/systems5010006. University of Central Florida / Istanbul Sehir University.",
+    "Zischg, A., Fuchs, S., Keiler, M., Meissl, G. (2005). Modelling the system behaviour of wet snow avalanches using an expert system approach for risk management on high alpine traffic roads. Natural Hazards and Earth System Sciences, 5, 821-832. SRef-ID: 1684-9981/nhess/2005-5-821.",
+    "Wang, Q.; Zhao, Y.; Li, L.; Kong, L.; Si, W. (2024). \"Influence of Snowy and Icy Weather on Vehicle Sideslip and Rollover: A Simulation Approach.\" Sustainability 2024, 16(2), 888. https://doi.org/10.3390/su16020888 (MDPI, open access).",
+    "Kizito, A. & Rwashana Semwanga, A. (2020). \"Modeling the Complexity of Road Accidents Prevention: A System Dynamics Approach.\" International Journal of System Dynamics Applications (IJSDA), 9(2), April-June 2020, pp. 24-41. DOI: 10.4018/IJSDA.2020040102. [NOTE: file is named applsci-11-08537-v2.pdf, but the extracted PDF content is this IJSDA paper, NOT an MDPI Applied Sciences article — likely a filename/content mismatch. PDF xref table was damaged and reconstructed during extraction.]",
+    "Hong SB, Yun HS (2024). \"Predicting black ice-related accidents with probabilistic modeling using GIS-based Monte Carlo simulation.\" PLoS ONE 19(5): e0303605. https://doi.org/10.1371/journal.pone.0303605",
+    "Ihueze, C.C. & Onwurah, U.O. (2018). \"Road traffic accidents prediction modelling: An analysis of Anambra State, Nigeria.\" Accident Analysis and Prevention 112, 21-29. https://doi.org/10.1016/j.aap.2017.12.016",
+    "Goh, Y.M. & Love, P.E.D. (2012). \"Methodological application of system dynamics for evaluating traffic safety policy.\" Safety Science 50(7): 1594-1605. doi:10.1016/j.ssci.2012.03.002",
+    "De Silva, M.M., Herath, O.K., Nakayama, T., Kumarage, A.S. (2024). \"A system dynamics model for vehicle fleet transformation towards energy efficiency and low-carbon development: A case study of Sri Lanka and its strategies.\" Transport Policy 147, 244-258. https://doi.org/10.1016/j.tranpol.2024.01.004",
+    "Li Li, Tao Feng, Lei Wang, Huayu Zhang (2026). \"Analysis of heavy snow disaster risks for distribution network in Hunan province.\" J. Phys.: Conf. Ser. 3171 012038, ICAEER-2025, IOP Publishing. doi:10.1088/1742-6596/3171/1/012038",
+    "Huling, D. & Miles, S. B. (2015). \"Simulating Disaster Recovery as Discrete Event Processes Using Python.\" IEEE 2015 Global Humanitarian Technology Conference (GHTC), pp. 248-253. Resilience Institute, Western Washington University & Dept. of Human Centered Design and Engineering, University of Washington. (978-1-4673-6561-1/15, IEEE). Funded through NOAA Award NA10OAR... .",
+    "Figure 2. Causal loop diagram (CLD) — Paper 6 System Dynamics, file: diagram ideas/causal loop diagram.png",
+    "M.M. De Silva et al., Transport Policy 147 (2024) 244-..., Fig. 5 \"Flow chart of energy efficiency of the new FWPVs system\" — stock-and-flow diagram (image: diagram ideas/stock flow diagram.png)",
+    "Fig. 2 \"Relationships among sub-models\", Transport Policy 147 (2024) 244-258 (image: diagram ideas/relationships between submodels.png)",
+    "Figure 7 \"The impact of safety state determination indicators on safety levels\" — image: c:\\Users\\oshih\\OneDrive - nagaokaut.ac.jp\\Nakayama Lab\\Results in Engineering Journal\\Paper 6 [System Dynamics Paper]\\diagram ideas\\safety level changes.png (937x732 px, four 3D surface subplots a-d)"
+  ],
+  "synthesis": {
+    "model_purpose": "A policy-facing System Dynamics simulator for SNOW/ICE-ROAD TRAFFIC DISASTER PREVENTION. It reproduces the project's authoritative macro CLD (Climate Change, Driver contribution, Infrastructure condition, Accidents, Vehicle conditions, Economy, VMT, Population; loops B1/B2/B3/R1/R2) and embeds inside it a quantified winter-specific accident-risk/safety engine driven by the observed dataset (Snowfall, Vehicle Speed, Side Clearance width, Road condition, Temperature, Snow Height, Wind Speed, Traffic Congestion, Road Slope, Accident Risk). The model lets decision-makers test winter levers (salting/plowing rate, snow-fence/side-clearance investment, dynamic winter speed-limit reduction, public storm warnings, road closure) and observe their effect on a 0-100 Safety Level, accident counts, and economic loss over a multi-season horizon. Macro structure is authoritative; literature supplies the quantified hazard physics (black-ice formation, friction-braking-sideslip, avalanche/closure exposure, crash-cost valuation, fleet/exposure dynamics).",
+    "submodels": [
+      {
+        "name": "climate_weather",
+        "description": "Generates the exogenous and slowly-endogenous winter forcing: long-run Climate Change state (fed by transport GHG and climate economic damage per macro CLD) plus seasonal weather drivers Snowfall, Temperature, Wind Speed that the dataset and Hong&Yun(2024)/Wang(2024)/Zischg(2005) use to drive road-surface state. Maps to authoritative node Climate Change.",
+        "contains": [
+          "climate_change",
+          "cumulative_co2",
+          "atmospheric_temp_anomaly",
+          "snowfall",
+          "air_temperature",
+          "wind_speed",
+          "ghg_emission_rate",
+          "climate_economic_damage"
+        ]
+      },
+      {
+        "name": "road_surface",
+        "description": "Converts weather into the physical road-surface state: Snow Height on road/shoulder, road-surface friction (mu), black-ice mass, and aggregate Road condition index. This is the winter physics layer absent from the macro CLD, supplied by Hong&Yun black-ice chain and Wang(2024) friction regimes. Feeds Infrastructure condition and the accident-risk engine.",
+        "contains": [
+          "snow_on_road",
+          "road_moisture",
+          "black_ice_mass",
+          "road_temperature",
+          "friction_mu",
+          "road_condition_index",
+          "side_clearance_width",
+          "infrastructure_condition"
+        ]
+      },
+      {
+        "name": "traffic_exposure",
+        "description": "Demand/exposure layer: Population and Economy drive VMT and Traffic Congestion; Climate Change suppresses VMT via trip cancellation. Determines how many vehicle-km are exposed to the hazard. Maps to authoritative nodes VMT, Population, Economy, plus the De Silva fleet/ownership template for winter-equipped vehicle share.",
+        "contains": [
+          "population",
+          "economy",
+          "vmt",
+          "traffic_congestion",
+          "vehicle_ownership_rate",
+          "winter_equipped_share",
+          "trip_cancellation_factor"
+        ]
+      },
+      {
+        "name": "accident_risk_safety",
+        "description": "Core quantified engine. Combines the dataset regression (Snowfall, Vehicle Speed, Side Clearance, Road condition, Temperature strongest) with Du(2026) car-following kinematics (TTC, TH, TTS, Des -> safety degree) and Wang(2024) sideslip/rollover thresholds to produce per-trip Accident Risk and a 0-100 Safety Level, then accidents. Maps to authoritative nodes Driver contribution, Vehicle conditions, Accidents.",
+        "contains": [
+          "vehicle_speed",
+          "driver_contribution",
+          "vehicle_conditions",
+          "accident_risk",
+          "safety_degree_rco",
+          "ttc",
+          "time_headway",
+          "ttse",
+          "tts_f",
+          "des",
+          "accident_rate",
+          "accidents"
+        ]
+      },
+      {
+        "name": "prevention_logistics",
+        "description": "Disaster-prevention operations: salt/de-icer inventory, plow/salt-truck dispatch, dynamic speed-limit setting, warning dissemination, and road closure - all triggered by hazard/safety signals. Supplied by Zhang(2021) material-delivery loop, Huling&Miles(2015) finite-resource depletion, Zischg(2005) closure loop, Wang(2024) dynamic speed model, Hong&Yun warning lever. Funded by Economy.",
+        "contains": [
+          "salt_inventory",
+          "salt_delivery_rate",
+          "salting_plowing_rate",
+          "winter_maintenance_budget",
+          "dynamic_speed_limit",
+          "warning_intensity",
+          "road_closure_fraction",
+          "policy_response"
+        ]
+      },
+      {
+        "name": "economic_consequence",
+        "description": "Monetizes outcomes and closes the macro economy loops: crash costs (fatality/injury/PDO from Alirezaei 2017), congestion cost, climate damage, and the safety/maintenance budget that funds prevention, vehicle safety and infrastructure. Maps to authoritative node Economy and loops R1/R2/B3.",
+        "contains": [
+          "crash_cost",
+          "congestion_cost",
+          "climate_economic_damage",
+          "road_safety_budget",
+          "cumulative_fatalities"
+        ]
+      }
+    ],
+    "cld_nodes": [
+      {
+        "id": "climate_change",
+        "label": "Climate Change",
+        "submodel": "climate_weather"
+      },
+      {
+        "id": "snowfall",
+        "label": "Snowfall intensity",
+        "submodel": "climate_weather"
+      },
+      {
+        "id": "air_temperature",
+        "label": "Air temperature",
+        "submodel": "climate_weather"
+      },
+      {
+        "id": "wind_speed",
+        "label": "Wind speed",
+        "submodel": "climate_weather"
+      },
+      {
+        "id": "snow_on_road",
+        "label": "Snow height on road/shoulder",
+        "submodel": "road_surface"
+      },
+      {
+        "id": "black_ice_mass",
+        "label": "Black-ice mass",
+        "submodel": "road_surface"
+      },
+      {
+        "id": "friction_mu",
+        "label": "Road-surface friction (mu)",
+        "submodel": "road_surface"
+      },
+      {
+        "id": "road_condition_index",
+        "label": "Road condition index",
+        "submodel": "road_surface"
+      },
+      {
+        "id": "side_clearance_width",
+        "label": "Side clearance width",
+        "submodel": "road_surface"
+      },
+      {
+        "id": "infrastructure_condition",
+        "label": "Infrastructure condition",
+        "submodel": "road_surface"
+      },
+      {
+        "id": "population",
+        "label": "Population",
+        "submodel": "traffic_exposure"
+      },
+      {
+        "id": "economy",
+        "label": "Economy",
+        "submodel": "traffic_exposure"
+      },
+      {
+        "id": "vmt",
+        "label": "VMT (vehicle miles travelled)",
+        "submodel": "traffic_exposure"
+      },
+      {
+        "id": "traffic_congestion",
+        "label": "Traffic congestion",
+        "submodel": "traffic_exposure"
+      },
+      {
+        "id": "vehicle_speed",
+        "label": "Vehicle speed",
+        "submodel": "accident_risk_safety"
+      },
+      {
+        "id": "driver_contribution",
+        "label": "Driver contribution",
+        "submodel": "accident_risk_safety"
+      },
+      {
+        "id": "vehicle_conditions",
+        "label": "Vehicle conditions",
+        "submodel": "accident_risk_safety"
+      },
+      {
+        "id": "accident_risk",
+        "label": "Accident risk",
+        "submodel": "accident_risk_safety"
+      },
+      {
+        "id": "safety_level",
+        "label": "Safety level (0-100)",
+        "submodel": "accident_risk_safety"
+      },
+      {
+        "id": "accidents",
+        "label": "Accidents",
+        "submodel": "accident_risk_safety"
+      },
+      {
+        "id": "salting_plowing_rate",
+        "label": "Salting/plowing rate",
+        "submodel": "prevention_logistics"
+      },
+      {
+        "id": "salt_inventory",
+        "label": "Salt/de-icer inventory",
+        "submodel": "prevention_logistics"
+      },
+      {
+        "id": "dynamic_speed_limit",
+        "label": "Dynamic winter speed limit",
+        "submodel": "prevention_logistics"
+      },
+      {
+        "id": "warning_intensity",
+        "label": "Public warning intensity",
+        "submodel": "prevention_logistics"
+      },
+      {
+        "id": "road_closure_fraction",
+        "label": "Road closure fraction",
+        "submodel": "prevention_logistics"
+      },
+      {
+        "id": "winter_maintenance_budget",
+        "label": "Winter maintenance budget",
+        "submodel": "prevention_logistics"
+      },
+      {
+        "id": "crash_cost",
+        "label": "Crash economic loss",
+        "submodel": "economic_consequence"
+      },
+      {
+        "id": "road_safety_budget",
+        "label": "Road safety/infrastructure budget",
+        "submodel": "economic_consequence"
+      },
+      {
+        "id": "ghg_emissions",
+        "label": "GHG emissions from transport",
+        "submodel": "climate_weather"
+      }
+    ],
+    "cld_edges": [
+      {
+        "from": "climate_change",
+        "to": "driver_contribution",
+        "polarity": "+",
+        "label": "reduced visibility, impaired decision-making (authoritative CLD)"
+      },
+      {
+        "from": "climate_change",
+        "to": "infrastructure_condition",
+        "polarity": "-",
+        "label": "extreme-weather/temperature damage (authoritative CLD)"
+      },
+      {
+        "from": "climate_change",
+        "to": "vmt",
+        "polarity": "-",
+        "label": "trip cancellation & reduced activity in storms (authoritative CLD)"
+      },
+      {
+        "from": "vmt",
+        "to": "climate_change",
+        "polarity": "+",
+        "label": "GHG emissions from transportation (authoritative CLD)"
+      },
+      {
+        "from": "economy",
+        "to": "climate_change",
+        "polarity": "+",
+        "label": "economic damage of climate change (authoritative CLD)"
+      },
+      {
+        "from": "economy",
+        "to": "vmt",
+        "polarity": "+",
+        "label": "change in economic activities (authoritative CLD)"
+      },
+      {
+        "from": "population",
+        "to": "vmt",
+        "polarity": "+",
+        "label": "change in transportation demand (authoritative CLD)"
+      },
+      {
+        "from": "economy",
+        "to": "driver_contribution",
+        "polarity": "+",
+        "label": "budget allocated to road safety lowers risky driving (authoritative CLD)"
+      },
+      {
+        "from": "accidents",
+        "to": "economy",
+        "polarity": "-",
+        "label": "economic loss due to accidents (authoritative CLD)"
+      },
+      {
+        "from": "economy",
+        "to": "vehicle_conditions",
+        "polarity": "+",
+        "label": "vehicle safety equipment, maintenance (authoritative CLD)"
+      },
+      {
+        "from": "vehicle_conditions",
+        "to": "accidents",
+        "polarity": "-",
+        "label": "vehicle safety reduces crashes (authoritative CLD)"
+      },
+      {
+        "from": "driver_contribution",
+        "to": "accidents",
+        "polarity": "+",
+        "label": "speed, DUI, distraction (authoritative CLD)"
+      },
+      {
+        "from": "infrastructure_condition",
+        "to": "accidents",
+        "polarity": "+",
+        "label": "compromised safety from damaged infrastructure (authoritative CLD)"
+      },
+      {
+        "from": "population",
+        "to": "accidents",
+        "polarity": "+",
+        "label": "population demographics & exposure (authoritative CLD)"
+      },
+      {
+        "from": "population",
+        "to": "infrastructure_condition",
+        "polarity": "-",
+        "label": "use density / excessive use (authoritative CLD)"
+      },
+      {
+        "from": "economy",
+        "to": "infrastructure_condition",
+        "polarity": "+",
+        "label": "infrastructure investment (authoritative CLD)"
+      },
+      {
+        "from": "climate_change",
+        "to": "snowfall",
+        "polarity": "+",
+        "label": "warming raises heavy-snow frequency (Li 2026; Alirezaei 2017)"
+      },
+      {
+        "from": "snowfall",
+        "to": "snow_on_road",
+        "polarity": "+",
+        "label": "snowfall accumulates on road/shoulder"
+      },
+      {
+        "from": "wind_speed",
+        "to": "snow_on_road",
+        "polarity": "+",
+        "label": "wind-blown drifting onto carriageway (mitigated by side clearance)"
+      },
+      {
+        "from": "side_clearance_width",
+        "to": "snow_on_road",
+        "polarity": "-",
+        "label": "wider cleared shoulder / snow fence captures drift (dataset; snow-fence lever)"
+      },
+      {
+        "from": "air_temperature",
+        "to": "black_ice_mass",
+        "polarity": "-",
+        "label": "sub-freezing road temp enables freezing (Hong&Yun RT<1C)"
+      },
+      {
+        "from": "wind_speed",
+        "to": "black_ice_mass",
+        "polarity": "-",
+        "label": "wind raises evaporation, lowers surface moisture (Dalton, Hong&Yun)"
+      },
+      {
+        "from": "snow_on_road",
+        "to": "friction_mu",
+        "polarity": "-",
+        "label": "snow cover lowers tyre-road adhesion (Wang 2024)"
+      },
+      {
+        "from": "black_ice_mass",
+        "to": "friction_mu",
+        "polarity": "-",
+        "label": "ice lowers mu toward 0.1-0.2 (Wang 2024; Du 2026)"
+      },
+      {
+        "from": "friction_mu",
+        "to": "road_condition_index",
+        "polarity": "+",
+        "label": "higher mu = better road condition"
+      },
+      {
+        "from": "road_condition_index",
+        "to": "accident_risk",
+        "polarity": "-",
+        "label": "poor surface raises risk (dataset top driver)"
+      },
+      {
+        "from": "snow_on_road",
+        "to": "infrastructure_condition",
+        "polarity": "-",
+        "label": "snow-laden / drifted road degrades usable infrastructure"
+      },
+      {
+        "from": "snowfall",
+        "to": "accident_risk",
+        "polarity": "+",
+        "label": "strongest dataset driver of accident risk"
+      },
+      {
+        "from": "vehicle_speed",
+        "to": "accident_risk",
+        "polarity": "+",
+        "label": "centrifugal/braking demand rises with v^2 (Wang; dataset 2nd driver)"
+      },
+      {
+        "from": "side_clearance_width",
+        "to": "accident_risk",
+        "polarity": "-",
+        "label": "recovery/run-off margin (dataset 3rd driver)"
+      },
+      {
+        "from": "air_temperature",
+        "to": "accident_risk",
+        "polarity": "-",
+        "label": "colder raises ice risk (dataset 5th driver)"
+      },
+      {
+        "from": "friction_mu",
+        "to": "safety_degree_rco",
+        "polarity": "+",
+        "label": "higher mu shortens braking distance, raises Rco (Du 2026)"
+      },
+      {
+        "from": "vehicle_speed",
+        "to": "safety_degree_rco",
+        "polarity": "-",
+        "label": "higher speed shortens TTC, lowers Rco (Du 2026)"
+      },
+      {
+        "from": "safety_degree_rco",
+        "to": "safety_level",
+        "polarity": "+",
+        "label": "car-following safety degree maps to safety level"
+      },
+      {
+        "from": "road_condition_index",
+        "to": "safety_level",
+        "polarity": "+",
+        "label": "surface state component of safety level"
+      },
+      {
+        "from": "accident_risk",
+        "to": "accidents",
+        "polarity": "+",
+        "label": "risk x exposure produces accidents"
+      },
+      {
+        "from": "vmt",
+        "to": "accidents",
+        "polarity": "+",
+        "label": "exposure: accidents = rate x VMT (Alirezaei; Goh)"
+      },
+      {
+        "from": "traffic_congestion",
+        "to": "accident_risk",
+        "polarity": "+",
+        "label": "shorter headway raises rear-end risk on ice (Hong&Yun 9x braking)"
+      },
+      {
+        "from": "vmt",
+        "to": "traffic_congestion",
+        "polarity": "+",
+        "label": "more travel raises congestion"
+      },
+      {
+        "from": "accidents",
+        "to": "crash_cost",
+        "polarity": "+",
+        "label": "fatality/injury/PDO valuation (Alirezaei)"
+      },
+      {
+        "from": "crash_cost",
+        "to": "economy",
+        "polarity": "-",
+        "label": "crash losses drain GDP"
+      },
+      {
+        "from": "economy",
+        "to": "road_safety_budget",
+        "polarity": "+",
+        "label": "GDP share funds safety/maintenance"
+      },
+      {
+        "from": "road_safety_budget",
+        "to": "winter_maintenance_budget",
+        "polarity": "+",
+        "label": "allocates winter ops funding"
+      },
+      {
+        "from": "accidents",
+        "to": "policy_response",
+        "polarity": "+",
+        "label": "crashes above tolerable threshold intensify response (Goh)"
+      },
+      {
+        "from": "safety_level",
+        "to": "warning_intensity",
+        "polarity": "-",
+        "label": "low safety triggers public warnings (Hong&Yun)"
+      },
+      {
+        "from": "safety_level",
+        "to": "road_closure_fraction",
+        "polarity": "-",
+        "label": "very low safety triggers closure (Zischg)"
+      },
+      {
+        "from": "snow_on_road",
+        "to": "salting_plowing_rate",
+        "polarity": "+",
+        "label": "snow accumulation triggers dispatch (Zhang demand gap)"
+      },
+      {
+        "from": "winter_maintenance_budget",
+        "to": "salt_inventory",
+        "polarity": "+",
+        "label": "funds replenish de-icer stock"
+      },
+      {
+        "from": "salt_inventory",
+        "to": "salting_plowing_rate",
+        "polarity": "+",
+        "label": "available material enables treatment (Huling&Miles depletion)"
+      },
+      {
+        "from": "salting_plowing_rate",
+        "to": "snow_on_road",
+        "polarity": "-",
+        "label": "plowing removes snow"
+      },
+      {
+        "from": "salting_plowing_rate",
+        "to": "friction_mu",
+        "polarity": "+",
+        "label": "salt/sand restores adhesion (Wang treatment loop)"
+      },
+      {
+        "from": "salting_plowing_rate",
+        "to": "salt_inventory",
+        "polarity": "-",
+        "label": "treatment depletes inventory (consumable)"
+      },
+      {
+        "from": "dynamic_speed_limit",
+        "to": "vehicle_speed",
+        "polarity": "+",
+        "label": "VMS limit sets actual speed; lower limit lowers speed (Wang Eq10)"
+      },
+      {
+        "from": "friction_mu",
+        "to": "dynamic_speed_limit",
+        "polarity": "+",
+        "label": "lower mu -> lower safe speed limit (Wang v=f(R,mu))"
+      },
+      {
+        "from": "warning_intensity",
+        "to": "vehicle_speed",
+        "polarity": "-",
+        "label": "warnings induce voluntary slowing (Hong&Yun countermeasure)"
+      },
+      {
+        "from": "warning_intensity",
+        "to": "vmt",
+        "polarity": "-",
+        "label": "storm warnings suppress discretionary trips"
+      },
+      {
+        "from": "road_closure_fraction",
+        "to": "vmt",
+        "polarity": "-",
+        "label": "closure removes exposed vehicle-km (Zischg)"
+      },
+      {
+        "from": "warning_intensity",
+        "to": "driver_contribution",
+        "polarity": "-",
+        "label": "awareness lowers risky behaviour (Kizito sensitization)"
+      }
+    ],
+    "feedback_loops": [
+      {
+        "id": "B1",
+        "type": "balancing",
+        "nodes": [
+          "climate_change",
+          "infrastructure_condition",
+          "accidents",
+          "economy",
+          "road_safety_budget"
+        ],
+        "story": "AUTHORITATIVE B1 (climate-infrastructure-accident-economy). Climate change degrades infrastructure condition and raises driver contribution, increasing accidents; accidents drain the economy; a weaker economy funds less road-safety/infrastructure investment, but as accidents rise the economy also reduces VMT and GHG, limiting further climate forcing. Self-limiting adjustment branch reconciling Alirezaei B1/B2 with the project CLD."
+      },
+      {
+        "id": "B2",
+        "type": "balancing",
+        "nodes": [
+          "climate_change",
+          "economy",
+          "vmt",
+          "ghg_emissions"
+        ],
+        "story": "AUTHORITATIVE B2 (climate-economy-VMT). Climate change damages the economy and cancels trips, lowering VMT; lower VMT cuts transport GHG emissions, which limits further climate change. The carbon-climate self-limiting loop (Alirezaei DICE structure)."
+      },
+      {
+        "id": "B3",
+        "type": "balancing",
+        "nodes": [
+          "infrastructure_condition",
+          "accidents",
+          "economy"
+        ],
+        "story": "AUTHORITATIVE B3 (infrastructure repair). Damaged infrastructure raises accidents; accidents cut the economy; the economy funds infrastructure repair, restoring condition and lowering accidents. Goal-seeking on infrastructure quality."
+      },
+      {
+        "id": "R1",
+        "type": "reinforcing",
+        "nodes": [
+          "economy",
+          "vehicle_conditions",
+          "accidents"
+        ],
+        "story": "AUTHORITATIVE R1 (economy-vehicle safety). A stronger economy funds vehicle safety equipment/maintenance (winter tyres, ABS, chains) which lowers accidents, reducing economic loss and further strengthening the economy and safety spending - virtuous when positive, vicious when negative."
+      },
+      {
+        "id": "R2",
+        "type": "reinforcing",
+        "nodes": [
+          "driver_contribution",
+          "accidents",
+          "economy",
+          "road_safety_budget"
+        ],
+        "story": "AUTHORITATIVE R2 (driver behaviour-accidents). Higher driver contribution (speed/distraction) raises accidents, which erode the economy and the road-safety budget that would have curbed risky driving, reinforcing the accident dynamic."
+      },
+      {
+        "id": "B4",
+        "type": "balancing",
+        "nodes": [
+          "snow_on_road",
+          "salting_plowing_rate",
+          "salt_inventory"
+        ],
+        "story": "WINTER OPERATIONS (de-icing dispatch). Snow accumulation opens a demand gap that triggers plowing/salting; treatment removes snow and restores friction, closing the gap. Delayed by dispatch/travel time and capped by salt inventory depletion (Zhang material-delivery loop + Huling&Miles consumable depletion)."
+      },
+      {
+        "id": "B5",
+        "type": "balancing",
+        "nodes": [
+          "friction_mu",
+          "dynamic_speed_limit",
+          "vehicle_speed",
+          "accident_risk",
+          "accidents",
+          "safety_level"
+        ],
+        "story": "DYNAMIC SPEED CONTROL. Falling friction lowers the safe speed; the dynamic-limit system (Wang Eq10) reduces actual vehicle speed, which lowers accident risk and raises safety level, suppressing accidents. Goal-seeking winter-management loop."
+      },
+      {
+        "id": "B6",
+        "type": "balancing",
+        "nodes": [
+          "safety_level",
+          "warning_intensity",
+          "vehicle_speed",
+          "accident_risk"
+        ],
+        "story": "WARNING/AWARENESS. Low computed safety level triggers public storm warnings that induce voluntary slowing and lower driver contribution, raising safety. Mirrors Kizito sensitization loops and Hong&Yun's most-recommended countermeasure (early warning to reduce speed)."
+      },
+      {
+        "id": "B7",
+        "type": "balancing",
+        "nodes": [
+          "safety_level",
+          "road_closure_fraction",
+          "vmt",
+          "accidents"
+        ],
+        "story": "CLOSURE-EXPOSURE (Zischg). When safety level collapses, road closure removes exposed vehicle-km, driving realized accidents toward zero. The strongest, most reactive disaster-prevention control."
+      },
+      {
+        "id": "R3",
+        "type": "reinforcing",
+        "nodes": [
+          "accidents",
+          "traffic_congestion",
+          "accident_risk"
+        ],
+        "story": "CONGESTION-INCIDENT CASCADE. Accidents and slow snow clearance raise congestion, shortening inter-vehicle headway relative to the up-to-9x extended black-ice braking distance (Hong&Yun), which raises rear-end risk and further accidents/blockage - a vicious storm-day pile-up loop the prevention levers must break."
+      }
+    ],
+    "stocks": [
+      {
+        "name": "climate_change",
+        "unit": "dimensionless index (0-1, scaled atmospheric temp anomaly)",
+        "initial": "0.30",
+        "meaning": "Long-run climate forcing state; ~0.30 corresponds to present-day warming. Integrates GHG-driven forcing minus relaxation; drives heavy-snow frequency and infrastructure damage. Slow stock (years)."
+      },
+      {
+        "name": "snow_on_road",
+        "unit": "cm (snow height on carriageway/shoulder)",
+        "initial": "0",
+        "meaning": "Accumulated snow depth on the road segment. Inflow = snow_deposition (snowfall + wind drift, reduced by side clearance); outflow = plowing + natural melt. Dataset variable 'Snow Height (road shoulder)'. Hazard threshold ~15 cm (Li 2026 breakage analog; Wang sideslip)."
+      },
+      {
+        "name": "black_ice_mass",
+        "unit": "g/m2",
+        "initial": "0",
+        "meaning": "Mass of black ice on the surface. Inflow = freezing of road moisture when road temp < threshold (1C dry, 0C if precip); outflow = melt/treatment. Mean ~60 g/m2 in winter (Hong&Yun)."
+      },
+      {
+        "name": "salt_inventory",
+        "unit": "tonnes de-icer (per depot)",
+        "initial": "500",
+        "meaning": "Consumable salt/sand/brine stock. Inflow = salt_delivery_rate; outflow = consumption by salting_plowing_rate. Finite, refillable (Huling&Miles Container; Zhang on-site materials initial 100 units analog)."
+      },
+      {
+        "name": "vmt",
+        "unit": "million vehicle-km / day",
+        "initial": "5.0",
+        "meaning": "Daily exposed travel on the modelled network. Inflow driven by economy + population demand; reduced by climate trip cancellation, warnings, closures. Authoritative VMT node; central exposure variable (Alirezaei accidents = rate x VMT)."
+      },
+      {
+        "name": "population",
+        "unit": "thousand persons",
+        "initial": "500",
+        "meaning": "Regional population. Slow stock with net growth inflow; drives transport demand and accident exposure (authoritative Population node; De Silva integration template)."
+      },
+      {
+        "name": "economy",
+        "unit": "million USD/yr GDP (regional)",
+        "initial": "15000",
+        "meaning": "Regional economic activity / available funds. Inflow = GDP growth; outflows = crash cost, congestion cost, climate damage. Funds road-safety budget, vehicle conditions, infrastructure (authoritative Economy node)."
+      },
+      {
+        "name": "infrastructure_condition",
+        "unit": "dimensionless index (0-1, 1=pristine)",
+        "initial": "0.80",
+        "meaning": "Quality/serviceability of winter road infrastructure (geometry, anti-skid surfacing, drainage, snow fences). Degraded by climate damage + use density; improved by investment. Authoritative Infrastructure condition node."
+      },
+      {
+        "name": "vehicle_conditions",
+        "unit": "dimensionless index (0-1, 1=fully winter-safe fleet)",
+        "initial": "0.60",
+        "meaning": "Aggregate winter-readiness of the vehicle fleet (winter/studded tyres, ABS, chains, maintenance). Improved by economy-funded equipment/maintenance; lowers accidents (authoritative Vehicle conditions; Alirezaei vehicular safety index analog)."
+      },
+      {
+        "name": "cumulative_fatalities",
+        "unit": "persons",
+        "initial": "0",
+        "meaning": "Running total of winter-road fatalities; accounting stock for outcome reporting and crash-cost valuation (Alirezaei cumulative fatalities)."
+      }
+    ],
+    "flows": [
+      {
+        "name": "snow_deposition",
+        "into_or_outof": "snow_on_road",
+        "meaning": "= snowfall_rate + wind_drift_rate*(1 - clearance_capture). wind_drift_rate scales with wind_speed; clearance_capture rises with side_clearance_width / snow-fence investment. Adds cm/h to road snow."
+      },
+      {
+        "name": "snow_removal",
+        "into_or_outof": "snow_on_road",
+        "meaning": "OUTFLOW = plow_effectiveness*salting_plowing_rate + natural_melt(air_temperature). Removes snow; delayed by dispatch_delay (Zhang DELAY1I; department-arrival 90-150 s analog scaled to minutes)."
+      },
+      {
+        "name": "ice_freezing",
+        "into_or_outof": "black_ice_mass",
+        "meaning": "INFLOW = road_moisture * freeze_fraction when road_temperature <= freeze_threshold (1C if no precip, 0C if precip). Road temp = 20.22*AT_n+0.18*CL_n+5.64*HS_n-2*Bridge-10.73 (Hong&Yun Eq4)."
+      },
+      {
+        "name": "ice_melt_treatment",
+        "into_or_outof": "black_ice_mass",
+        "meaning": "OUTFLOW = solar/thermal melt(air_temperature, hillshade) + de_icer_effect*salting_plowing_rate. Salt lowers freezing point and removes ice."
+      },
+      {
+        "name": "salt_delivery_rate",
+        "into_or_outof": "salt_inventory",
+        "meaning": "INFLOW = IF demand_gap>0 THEN transport_capacity/loading_time delayed by depot_distance/truck_speed (Zhang material delivery; halving distance cut fill time 39%). Funded by winter_maintenance_budget."
+      },
+      {
+        "name": "salt_consumption",
+        "into_or_outof": "salt_inventory",
+        "meaning": "OUTFLOW = salting_plowing_rate * salt_application_rate (tonnes per lane-km treated). Depletes stock; if zero, treatment stalls (Huling&Miles depletion balancing loop)."
+      },
+      {
+        "name": "vmt_inflow",
+        "into_or_outof": "vmt",
+        "meaning": "= indicated_vmt adjustment toward economy*vmt_per_gdp + population*trips_per_capita, then multiplied by (1 - trip_cancellation_factor) where cancellation rises with snowfall, warning_intensity and road_closure_fraction (authoritative Climate->VMT-; Goh modal-shift)."
+      },
+      {
+        "name": "population_growth",
+        "into_or_outof": "population",
+        "meaning": "= population * net_growth_rate (slow; ~0.5%/yr)."
+      },
+      {
+        "name": "gdp_growth",
+        "into_or_outof": "economy",
+        "meaning": "INFLOW = economy * baseline_growth_rate (~2%/yr)."
+      },
+      {
+        "name": "economic_loss",
+        "into_or_outof": "economy",
+        "meaning": "OUTFLOW = crash_cost + congestion_cost + climate_economic_damage (authoritative Accidents->Economy- and Economy->ClimateChange damage)."
+      },
+      {
+        "name": "infra_degradation",
+        "into_or_outof": "infrastructure_condition",
+        "meaning": "OUTFLOW = climate_damage_rate(climate_change, snowfall) + use_density_wear(vmt/infrastructure_capacity) (authoritative Climate->Infra- and Population->Infra-)."
+      },
+      {
+        "name": "infra_investment",
+        "into_or_outof": "infrastructure_condition",
+        "meaning": "INFLOW = road_safety_budget_share_infra * effectiveness (authoritative Economy->Infra+; includes snow-fence/clearance capital)."
+      },
+      {
+        "name": "vehicle_safety_investment",
+        "into_or_outof": "vehicle_conditions",
+        "meaning": "INFLOW = road_safety_budget_share_vehicle * uptake - depreciation (authoritative Economy->VehicleConditions+; winter-equip subsidy lever)."
+      },
+      {
+        "name": "fatality_accrual",
+        "into_or_outof": "cumulative_fatalities",
+        "meaning": "INFLOW = accidents * fatality_share (~0.24 serious-fatal mix, Ihueze) * avg_fatalities_per_fatal_crash."
+      }
+    ],
+    "auxiliaries": [
+      {
+        "name": "friction_mu",
+        "meaning": "Tyre-road adhesion coefficient. = base_mu_table(snow_on_road, black_ice_mass) raised by salting. Regimes: icy 0.10-0.20 (sideslip-first), slushy/loose-snow 0.21-0.35 (rollover-first), wet 0.40, dry 0.75 (Wang 2024).",
+        "depends_on": [
+          "snow_on_road",
+          "black_ice_mass",
+          "salting_plowing_rate"
+        ]
+      },
+      {
+        "name": "road_condition_index",
+        "meaning": "0-1 surface-quality index = normalized function of friction_mu and snow_on_road; the dataset 'Road condition' driver. 1 at mu>=0.75 & no snow; ~0.2 at mu=0.1.",
+        "depends_on": [
+          "friction_mu",
+          "snow_on_road"
+        ]
+      },
+      {
+        "name": "road_temperature",
+        "meaning": "Hong&Yun Eq4 regression: 20.22*AT_n + 0.18*CloudCover_n + 5.64*Hillshade_n - 2*Bridge - 10.73. Gates ice_freezing.",
+        "depends_on": [
+          "air_temperature"
+        ]
+      },
+      {
+        "name": "vehicle_speed",
+        "meaning": "Actual mean operating speed = min(driver_desired_speed, dynamic_speed_limit) * (1 - warning_slowing). Dataset 2nd-strongest risk driver; feeds TTC/TTS/Rco.",
+        "depends_on": [
+          "dynamic_speed_limit",
+          "warning_intensity"
+        ]
+      },
+      {
+        "name": "dynamic_speed_limit",
+        "meaning": "Wang Eq10 v=f(R,mu): safe speed from curve radius R and friction mu; e.g. 54.6 km/h at mu=0.10, 65 km/h at mu=0.35 (R=400 m). Policy lever can shift below this.",
+        "depends_on": [
+          "friction_mu"
+        ]
+      },
+      {
+        "name": "safety_degree_rco",
+        "meaning": "Du(2026) Rco = exp(1 - [(t1+t2)/TH + (TTSe+TTSf)/(2*Sr*TTC) + Des^-1]); Sr=1.56 icy/snow, t1=0.3,t2=0.15 s. =1 critical, <0.2 emergency-warning. Drives the safety-level surface.",
+        "depends_on": [
+          "vehicle_speed",
+          "friction_mu",
+          "traffic_congestion"
+        ]
+      },
+      {
+        "name": "accident_risk",
+        "meaning": "Per-vehicle-km winter crash risk. Regression-anchored linear-plus-interaction form (dataset R2=0.41): risk = b0 + b_snow*Snowfall + b_speed*VehicleSpeed - b_clear*SideClearance - b_road*RoadCondition - b_temp*Temperature, modulated by (2 - safety_degree_rco). Standardised weights ordered Snowfall>Speed>SideClearance>RoadCondition>Temperature.",
+        "depends_on": [
+          "snowfall",
+          "vehicle_speed",
+          "side_clearance_width",
+          "road_condition_index",
+          "air_temperature",
+          "safety_degree_rco",
+          "traffic_congestion"
+        ]
+      },
+      {
+        "name": "accident_rate",
+        "meaning": "Crashes per million vehicle-km = normal_crash_rate * weather_multiplier(accident_risk) * (1 - vehicle_conditions_effect) * (1 - driver_awareness_effect) (Goh: rate*VMT; Alirezaei fatality rate per 100M VMT).",
+        "depends_on": [
+          "accident_risk",
+          "vehicle_conditions",
+          "driver_contribution"
+        ]
+      },
+      {
+        "name": "accidents",
+        "meaning": "= accident_rate * vmt * (1 - road_closure_fraction). Authoritative Accidents node and central outcome.",
+        "depends_on": [
+          "accident_rate",
+          "vmt",
+          "road_closure_fraction"
+        ]
+      },
+      {
+        "name": "driver_contribution",
+        "meaning": "Risky-behaviour index raised by climate_change (visibility/decisions) and lowered by warnings and road-safety budget (authoritative). Feeds accident_rate.",
+        "depends_on": [
+          "climate_change",
+          "warning_intensity",
+          "road_safety_budget"
+        ]
+      },
+      {
+        "name": "traffic_congestion",
+        "meaning": "Congestion index = f(vmt, infrastructure_condition, road_closure, accidents); shortens headway and raises rear-end risk on ice (dataset variable; Hong&Yun 9x braking).",
+        "depends_on": [
+          "vmt",
+          "infrastructure_condition",
+          "accidents"
+        ]
+      },
+      {
+        "name": "policy_response",
+        "meaning": "Goh goal-seeking response: rises when 6-period moving-average accidents exceed tolerable_accidents; scales salting, warnings, speed reduction intensity.",
+        "depends_on": [
+          "accidents"
+        ]
+      },
+      {
+        "name": "crash_cost",
+        "meaning": "= fatal*1.4M + injury*37524 + PDO*17875 (2010 USD, Alirezaei). Drains economy.",
+        "depends_on": [
+          "accidents"
+        ]
+      },
+      {
+        "name": "road_safety_budget",
+        "meaning": "= economy * transport_safety_gdp_share; split among driver-awareness, vehicle, infrastructure, and winter_maintenance (authoritative Economy funding edges).",
+        "depends_on": [
+          "economy"
+        ]
+      },
+      {
+        "name": "winter_maintenance_budget",
+        "meaning": "Share of road_safety_budget for plow/salt fleet & inventory; caps salt_delivery and fleet capacity.",
+        "depends_on": [
+          "road_safety_budget"
+        ]
+      },
+      {
+        "name": "snowfall",
+        "meaning": "Exogenous/semi-endogenous storm forcing (mm/h liquid-equiv); heavy>=10mm/24h, major>=20mm/24h (Li 2026 CMA thresholds). Frequency rises with climate_change.",
+        "depends_on": [
+          "climate_change"
+        ]
+      },
+      {
+        "name": "ghg_emissions",
+        "meaning": "= vmt * emission_factor(vehicle_conditions); inflow to climate forcing (authoritative VMT->ClimateChange+).",
+        "depends_on": [
+          "vmt",
+          "vehicle_conditions"
+        ]
+      }
+    ],
+    "policy_levers": [
+      {
+        "name": "salting_plowing_rate",
+        "affects": "snow_on_road, friction_mu, salt_inventory",
+        "meaning": "Lane-km treated per hour by the plow/salt fleet, dispatched when snow or ice exceeds a trigger. Removes snow and raises mu; consumes inventory.",
+        "range": "0-100 lane-km/h (baseline fleet 20-40; trigger snow_on_road>2 cm or black_ice_mass>10 g/m2)"
+      },
+      {
+        "name": "snow_fence_clearance_investment",
+        "affects": "side_clearance_width, infrastructure_condition, snow_deposition",
+        "meaning": "Capital spend widening cleared shoulder and erecting snow fences to capture wind-blown drift (dataset 'Side Clearance width', a top-3 risk reducer).",
+        "range": "side clearance 0.75-5.0 m; capital 0-X% of infrastructure budget"
+      },
+      {
+        "name": "dynamic_speed_limit_reduction",
+        "affects": "vehicle_speed, accident_risk, safety_level",
+        "meaning": "Variable-message-sign speed cap, set at or below Wang Eq10 safe speed for current mu and curve radius.",
+        "range": "30-80 km/h; recommend cap = min(design 80, Wang v(R,mu)); enforce >=15 km/h margin below critical speed"
+      },
+      {
+        "name": "public_warning_intensity",
+        "affects": "vehicle_speed, vmt, driver_contribution",
+        "meaning": "Storm/black-ice early-warning dissemination (VMS, radio, app). Induces voluntary slowing and discretionary-trip cancellation; Hong&Yun's most-recommended countermeasure.",
+        "range": "0-1 (off to saturating campaign); trigger when safety_level<60"
+      },
+      {
+        "name": "road_closure_fraction",
+        "affects": "vmt, accidents",
+        "meaning": "Fraction of network closed during extreme events; collapses exposed vehicle-km toward zero (Zischg closure loop).",
+        "range": "0-1; trigger when safety_level<25 or avalanche/heavy-snow disposition high"
+      },
+      {
+        "name": "winter_equip_subsidy_enforcement",
+        "affects": "vehicle_conditions",
+        "meaning": "Subsidy/mandate raising winter-tyre/chain fleet penetration; enforcement (not just awareness) is what durably shifts behaviour (Kizito).",
+        "range": "0-1 mandate coverage; subsidy 0-X USD/vehicle (FMVSS analog ~940 USD)"
+      },
+      {
+        "name": "winter_maintenance_budget_share",
+        "affects": "salt_inventory, salting_plowing_rate, salt_delivery_rate",
+        "meaning": "Fraction of road-safety budget allocated to fleet, crews and de-icer procurement/depot siting (closer depot cuts fill time 39%, Zhang).",
+        "range": "0-1 of road_safety_budget"
+      },
+      {
+        "name": "tolerable_accidents_threshold",
+        "affects": "policy_response",
+        "meaning": "Goal-seeking reference: accidents above this intensify all reactive levers (Goh policy-response loop).",
+        "range": "set per network exposure; baseline analog ~100/period"
+      }
+    ],
+    "safety_level_model": "Define Safety Level S in [0,100] as a deterministic mapping from the car-following safety degree and the surface state, consistent with the project's 3D safety-surface plots (Fig.7) where Safety is a continuous 0-~1.8 score rising with TTC/TH/Des and falling sharply (cliff) with TTSe/TTSf. STEP 1 (per-vehicle kinematic safety, Du 2026): compute Rco = exp(1 - Risk) where Risk = (t1+t2)/TH + (TTSe+TTSf)/(2*Sr*TTC) + Des^-1, with Sr=1.56 (icy/snow), t1=0.3, t2=0.15 s. Rco=1 is the critical safe distance, Rco<0.2-within-3s is the emergency-warning state, Rco up to e(~2.718) is fully safe. STEP 2 (surface-quality safety): Q = road_condition_index in [0,1] = clamp((friction_mu - 0.10)/(0.75 - 0.10)) * snow_penalty, snow_penalty = clamp(1 - snow_on_road/30cm). STEP 3 (combine): S = 100 * clamp( w1 * (Rco/1.0) + w2 * Q ), with w1=0.6, w2=0.4 and clamp to [0,1] before scaling; interpret S>=75 safe, 50-75 caution, 25-50 hazardous, <25 critical (Li 2026 bands x100). The 3D SURFACE for the tool uses the two indicators that the project plots and that dominate winter risk: TTC (X-axis, monotone-up, saturating dome - panel a) and TTSe (Y-axis, monotone-down cliff - panel c), holding TH, TTSf, Des at scenario values; equivalently the two strongest dataset drivers can be surfaced as Snowfall (down) vs effective Vehicle Speed (down) against S. This reproduces the dome (high TTC + low TTS = high S) and the cliff decision boundary (rising TTS collapses S) seen in Fig.7. Safety Level then drives the warning (S<60), closure (S<25) and speed-reduction levers, closing loops B5/B6/B7.",
+    "parameter_recommendations": [
+      {
+        "name": "Sr (relative risk factor, icy/snow)",
+        "value": "1.56",
+        "rationale": "Du(2026) icy/snow road coefficient in TTS term; use 2.03 for wet, 2.95 for rain+snow scenarios."
+      },
+      {
+        "name": "friction_mu regimes",
+        "value": "icy 0.10-0.20; slushy/loose snow 0.21-0.35; wet 0.40; dry 0.75",
+        "rationale": "Wang(2024) CarSim regimes; mu<=0.20 gives sideslip-first, 0.21-0.35 rollover-first. Salting moves mu up one regime."
+      },
+      {
+        "name": "critical_speed at R=400 m vs mu",
+        "value": "54.6 km/h @mu0.10; 59.8 @0.20; 65.0 @0.35",
+        "rationale": "Wang(2024) lateral-instability table; dynamic limit must stay >=15 km/h below these."
+      },
+      {
+        "name": "braking-chain delays t1,t2,t3",
+        "value": "t1=0.3 s, t2=0.15 s, t3=0.6 s; standstill gap d=1 m",
+        "rationale": "Du(2026) four-stage braking; enter the Rco risk decomposition."
+      },
+      {
+        "name": "black-ice braking-distance multiplier",
+        "value": "up to 9x dry",
+        "rationale": "Hong&Yun(2024) inter-vehicle spacing flag; sets the congestion->rear-end risk amplification (loop R3)."
+      },
+      {
+        "name": "road-temp regression weights",
+        "value": "W1=20.22, W2=0.18, W3=5.64, W4(bridge)=2 C, b=-10.73 (RMSE 1.24)",
+        "rationale": "Hong&Yun(2024) Eq4; converts air temp/cloud/hillshade/bridge to road temp gating freezing."
+      },
+      {
+        "name": "freeze thresholds",
+        "value": "road temp < 1 C if no precip; < 0 C if precip",
+        "rationale": "Hong&Yun(2024) Eq3 freezing condition."
+      },
+      {
+        "name": "snow-to-moisture conversion",
+        "value": "920 (g/m2) per cm melted snow; Dalton evap const 0.345; vapor const 217",
+        "rationale": "Hong&Yun(2024) Eqs 5,8,9 for road-moisture/ice mass."
+      },
+      {
+        "name": "heavy/major snow thresholds",
+        "value": "heavy >=10 mm/24h; major >=20 mm/24h; breakage/hazard snow depth >15 cm",
+        "rationale": "Li(2026) CMA classification; sets storm severity and closure triggers."
+      },
+      {
+        "name": "risk-tier weights & bands",
+        "value": "weights {0,0.25,0.5,0.75,1}; bands S>75 high-safety,50-75,25-50,<25 critical",
+        "rationale": "Li(2026) multiplicative hazard scoring, scaled x100 for the 0-100 Safety Level."
+      },
+      {
+        "name": "crash cost values (2010 USD)",
+        "value": "fatality 1,400,000; injury 37,524; PDO crash 17,875; property 13,836; occupancy 1.63",
+        "rationale": "Alirezaei(2017)/NHTSA; monetizes accidents into the economy outflow."
+      },
+      {
+        "name": "fatality/severity mix",
+        "value": "~24% fatal, 57% serious, 19% minor",
+        "rationale": "Ihueze(2018) crash-severity split for fatality_accrual (region-adjust as needed)."
+      },
+      {
+        "name": "weather-related crash share baseline",
+        "value": "~23% of crashes weather-related; ~24% on snow/ice; 74% on wet pavement",
+        "rationale": "Alirezaei(2017)/USDOT; calibrates weather_multiplier on accident_rate."
+      },
+      {
+        "name": "dispatch & depot logistics",
+        "value": "department-arrival delay 90-150 s; halving depot distance cuts fill time 39%; salt depot init 500 t, on-site 100 units analog",
+        "rationale": "Zhang(2021) emergency-response scenarios; sets DELAY1I dispatch and salt_delivery."
+      },
+      {
+        "name": "avalanche/closure exposure (alpine option)",
+        "value": "WDT mean 951 veh/day (max 2700), +30% weekend/-9% weekday; occupancy 2; lethality 0.18-0.40; speeds 30-60 km/h",
+        "rationale": "Zischg(2005) damage-potential Eq.1 for road-closure exposure on mountain segments."
+      },
+      {
+        "name": "simulation horizon & step",
+        "value": "3-10 winter seasons; dt = 1 h within storms (or 0.5-day disposition), monthly for slow stocks",
+        "rationale": "Combines Du 30 s micro-physics (pre-computed into Rco tables), Zischg 0.5-1 day reaction horizon, Goh/De Silva monthly macro horizon; multi-scale via lookup tables."
+      },
+      {
+        "name": "regression driver ordering (dataset)",
+        "value": "Snowfall > Vehicle Speed > Side Clearance width > Road condition > Temperature; model R2=0.41",
+        "rationale": "User dataset linear fit on 740 rows; anchors the accident_risk auxiliary weights and validation target."
+      },
+      {
+        "name": "vehicle safety lives-saved curve",
+        "value": "lives = -0.18786*idx^2 + 708.375*idx - 1240",
+        "rationale": "Alirezaei(2017) polynomial linking vehicle_conditions index to avoided fatalities."
+      },
+      {
+        "name": "validation tests",
+        "value": "extreme-condition (snowfall=0 and mu=0.75 -> S~100, accidents->normal); 200-run Monte-Carlo sensitivity; reference-mode + ANOVA/normality p>0.05",
+        "rationale": "Zhang/Alirezaei/Goh validation protocols adopted for credibility."
+      }
+    ],
+    "notes": "RECONCILIATION: The project CLD (causal loop diagram.png) is authoritative and is reproduced exactly - its 8 nodes and 16 signed edges are preserved verbatim as the macro backbone, and its B1/B2/B3/R1/R2 markers are kept as named loops. All literature is inserted INSIDE this skeleton rather than alongside it: (1) Alirezaei(2017) is the structural twin of the project CLD (climate->infrastructure/driver->accidents->economy->VMT->GHG->climate) and supplies its quantification and the precipitation->fatalities chain, mapped 1:1. (2) The winter PHYSICS the macro CLD lacks (snow_on_road, friction_mu, black_ice_mass, road_condition) is added as the road_surface submodel feeding the existing 'Infrastructure condition' and a new quantified Accidents engine - this is where the user's DATASET lives (Snowfall, Vehicle Speed, Side Clearance, Road condition, Temperature as the regression-confirmed top drivers). (3) Du(2026) and Wang(2024) supply the micro accident mechanism and the Safety Level surface (Fig.7), expressed as pre-computed lookup tables so the 30 s car-following physics can sit inside an hourly/monthly SD run. (4) Zhang(2021)+Huling&Miles(2015) supply the de-icing logistics balancing loop (B4) and consumable depletion; Zischg(2005) supplies the closure-exposure loop (B7) and Goh(2012) the goal-seeking policy-response loop. (5) Kizito(2020, the three duplicate Uganda extractions) and Ihueze(2018) contribute NO winter physics but justify the behaviour/enforcement levers and the disaggregated multi-sector structure, plus crash-severity mix. (6) De Silva(2024) and the two project sub-figure extractions supply the modular submodel architecture and stock/flow grammar.\n\nKEY MODELLING CHOICES: accidents = accident_rate * VMT * (1 - closure) follows Goh/Alirezaei; accident_rate is a weather-multiplied normal rate whose multiplier is the dataset regression (Snowfall-led) blended with the Du safety degree, so the empirical R2=0.41 fit and the physics agree. Safety Level is a 0-100 transform of Du's Rco plus surface quality, matching the four 3D surfaces (dome in TTC/TH/Des, cliff in TTS).\n\nCAVEATS FOR IMPLEMENTATION: (a) the dataset R2=0.41 is modest - treat regression weights as priors and recalibrate; surface Snowfall and Vehicle Speed as the two tool-facing 3D axes since they are the strongest, most actionable drivers. (b) SD is meso/macro - black-ice hot-spots and junction effects need the Hong&Yun GIS layer as an exogenous spatial input, not endogenous SD. (c) winter weather is stochastic - run Monte-Carlo over snowfall/wind/temperature distributions (Hong&Yun winter stats: air temp mean 1.16C sd 4.97; wind 2.79 m/s sd 1.88; snow 0.23 cm sd 0.13). (d) the three Uganda Kizito files are the same paper under mismatched filenames (atmosphere/applsci) and contain no snow data - do not transfer their numeric parameters. (e) enforce dimensional consistency and extreme-condition tests before policy runs.\n\nAuthoritative diagram files used: c:\\\\Users\\\\oshih\\\\OneDrive - nagaokaut.ac.jp\\\\Nakayama Lab\\\\Results in Engineering Journal\\\\Paper 6 [System Dynamics Paper]\\\\diagram ideas\\\\causal loop diagram.png ; ...\\\\safety level changes.png ; ...\\\\stock flow diagram.png ; ...\\\\relationships between submodels.png"
+  }
+}

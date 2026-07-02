@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SnowFlow — Snow-Traffic Resilience Studio</title>
+  <meta name="description" content="A friendly System Dynamics companion for winter-road traffic resilience: forecast the snow-time speed drop, explore causal loops and stock-flows, run what-if winter policies, and read a 3D safety surface." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%9D%84%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+
+  <!-- Third-party libraries loaded as classic UMD globals (no bundler / no npm install). -->
+  <!-- They execute before the deferred ES module below, so window.React/d3/Plotly are ready. -->
+  <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/htm@3.1.1/dist/htm.umd.js" crossorigin></script>
+  <script src="https://unpkg.com/d3@7.9.0/dist/d3.min.js" crossorigin></script>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+  <!-- Leaflet for the live world satellite map (global L) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <link rel="stylesheet" href="./styles.css" />
+
+  <!-- Language: Google Translate powers a searchable selector in the top bar (English is the default).
+       The DOM patch keeps React tolerant of Translate mutating its text nodes (prevents removeChild crashes). -->
+  <script>
+    (function () {
+      if (typeof Node === 'function' && Node.prototype) {
+        var rc = Node.prototype.removeChild;
+        Node.prototype.removeChild = function (child) { return child.parentNode !== this ? child : rc.apply(this, arguments); };
+        var ib = Node.prototype.insertBefore;
+        Node.prototype.insertBefore = function (n, ref) { return (ref && ref.parentNode !== this) ? n : ib.apply(this, arguments); };
+      }
+    })();
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({ pageLanguage: 'en', autoDisplay: false }, 'google_translate_element');
+    }
+  </script>
+</head>
+<body>
+  <div id="root">
+    <div class="boot">
+      <div class="boot-card">
+        <div class="boot-flake">❄</div>
+        <h1>SnowFlow</h1>
+        <p>Snow-Traffic Resilience Studio — loading…</p>
+        <p class="boot-note">If this message persists, the page needs internet access the first time
+        (React, D3 and Plotly load from a CDN). After that it is cached by the browser.</p>
+      </div>
+    </div>
+  </div>
+  <div id="google_translate_element" class="notranslate" aria-hidden="true"></div>
+  <script type="module" src="./app.mjs"></script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
+</body>
+</html>

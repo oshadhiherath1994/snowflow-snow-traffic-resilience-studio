@@ -1,0 +1,661 @@
+{
+  "title": "Causal Loop Diagram — Snow-Traffic Disaster Prevention",
+  "width": 1240,
+  "height": 880,
+  "submodels": [
+    {
+      "id": "climate_weather",
+      "label": "Climate & Weather",
+      "color": "#3b82f6"
+    },
+    {
+      "id": "road_surface",
+      "label": "Road Surface & Infrastructure",
+      "color": "#0ea5e9"
+    },
+    {
+      "id": "traffic_exposure",
+      "label": "Traffic & Exposure",
+      "color": "#22c55e"
+    },
+    {
+      "id": "accident_risk_safety",
+      "label": "Accident Risk & Safety",
+      "color": "#ef4444"
+    },
+    {
+      "id": "prevention_logistics",
+      "label": "Prevention & Logistics",
+      "color": "#a855f7"
+    },
+    {
+      "id": "economic_consequence",
+      "label": "Economy & Consequence",
+      "color": "#f59e0b"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "climate_change",
+      "label": "Climate Change",
+      "submodel": "climate_weather",
+      "x": 706,
+      "y": 80,
+      "color": "#3b82f6"
+    },
+    {
+      "id": "snowfall",
+      "label": "Snowfall intensity",
+      "submodel": "climate_weather",
+      "x": 620,
+      "y": 166,
+      "color": "#3b82f6"
+    },
+    {
+      "id": "air_temperature",
+      "label": "Air temperature",
+      "submodel": "climate_weather",
+      "x": 534,
+      "y": 80,
+      "color": "#3b82f6"
+    },
+    {
+      "id": "wind_speed",
+      "label": "Wind speed",
+      "submodel": "climate_weather",
+      "x": 620,
+      "y": -6,
+      "color": "#3b82f6"
+    },
+    {
+      "id": "snow_on_road",
+      "label": "Snow height on road/shoulder",
+      "submodel": "road_surface",
+      "x": 1043.8,
+      "y": 260,
+      "color": "#0ea5e9"
+    },
+    {
+      "id": "black_ice_mass",
+      "label": "Black-ice mass",
+      "submodel": "road_surface",
+      "x": 987.8,
+      "y": 357,
+      "color": "#0ea5e9"
+    },
+    {
+      "id": "friction_mu",
+      "label": "Road-surface friction (mu)",
+      "submodel": "road_surface",
+      "x": 875.8,
+      "y": 357,
+      "color": "#0ea5e9"
+    },
+    {
+      "id": "road_condition_index",
+      "label": "Road condition index",
+      "submodel": "road_surface",
+      "x": 819.8,
+      "y": 260,
+      "color": "#0ea5e9"
+    },
+    {
+      "id": "side_clearance_width",
+      "label": "Side clearance width",
+      "submodel": "road_surface",
+      "x": 875.8,
+      "y": 163,
+      "color": "#0ea5e9"
+    },
+    {
+      "id": "infrastructure_condition",
+      "label": "Infrastructure condition",
+      "submodel": "road_surface",
+      "x": 987.8,
+      "y": 163,
+      "color": "#0ea5e9"
+    },
+    {
+      "id": "economy",
+      "label": "Economy",
+      "submodel": "traffic_exposure",
+      "x": 991.8,
+      "y": 620,
+      "color": "#22c55e"
+    },
+    {
+      "id": "traffic_congestion",
+      "label": "Traffic congestion",
+      "submodel": "traffic_exposure",
+      "x": 871.8,
+      "y": 620,
+      "color": "#22c55e"
+    },
+    {
+      "id": "vehicle_speed",
+      "label": "Vehicle speed",
+      "submodel": "accident_risk_safety",
+      "x": 750,
+      "y": 800,
+      "color": "#ef4444"
+    },
+    {
+      "id": "driver_contribution",
+      "label": "Driver contribution",
+      "submodel": "accident_risk_safety",
+      "x": 711.9,
+      "y": 891.9,
+      "color": "#ef4444"
+    },
+    {
+      "id": "vehicle_conditions",
+      "label": "Vehicle conditions",
+      "submodel": "accident_risk_safety",
+      "x": 620,
+      "y": 930,
+      "color": "#ef4444"
+    },
+    {
+      "id": "accident_risk",
+      "label": "Accident risk",
+      "submodel": "accident_risk_safety",
+      "x": 528.1,
+      "y": 891.9,
+      "color": "#ef4444"
+    },
+    {
+      "id": "safety_level",
+      "label": "Safety level (0-100)",
+      "submodel": "accident_risk_safety",
+      "x": 490,
+      "y": 800,
+      "color": "#ef4444"
+    },
+    {
+      "id": "accidents",
+      "label": "Accidents",
+      "submodel": "accident_risk_safety",
+      "x": 528.1,
+      "y": 708.1,
+      "color": "#ef4444"
+    },
+    {
+      "id": "salting_plowing_rate",
+      "label": "Salting/plowing rate",
+      "submodel": "prevention_logistics",
+      "x": 420.2,
+      "y": 620,
+      "color": "#a855f7"
+    },
+    {
+      "id": "salt_inventory",
+      "label": "Salt/de-icer inventory",
+      "submodel": "prevention_logistics",
+      "x": 364.2,
+      "y": 717,
+      "color": "#a855f7"
+    },
+    {
+      "id": "dynamic_speed_limit",
+      "label": "Dynamic winter speed limit",
+      "submodel": "prevention_logistics",
+      "x": 252.2,
+      "y": 717,
+      "color": "#a855f7"
+    },
+    {
+      "id": "warning_intensity",
+      "label": "Public warning intensity",
+      "submodel": "prevention_logistics",
+      "x": 196.2,
+      "y": 620,
+      "color": "#a855f7"
+    },
+    {
+      "id": "road_closure_fraction",
+      "label": "Road closure fraction",
+      "submodel": "prevention_logistics",
+      "x": 252.2,
+      "y": 523,
+      "color": "#a855f7"
+    },
+    {
+      "id": "winter_maintenance_budget",
+      "label": "Winter maintenance budget",
+      "submodel": "prevention_logistics",
+      "x": 364.2,
+      "y": 523,
+      "color": "#a855f7"
+    },
+    {
+      "id": "crash_cost",
+      "label": "Crash economic loss",
+      "submodel": "economic_consequence",
+      "x": 368.2,
+      "y": 260,
+      "color": "#f59e0b"
+    },
+    {
+      "id": "road_safety_budget",
+      "label": "Road safety/infrastructure budget",
+      "submodel": "economic_consequence",
+      "x": 248.2,
+      "y": 260,
+      "color": "#f59e0b"
+    },
+    {
+      "id": "safety_degree_rco",
+      "label": "Car-following safety degree (Rco)",
+      "submodel": "accident_risk_safety",
+      "x": 620,
+      "y": 670,
+      "color": "#ef4444"
+    },
+    {
+      "id": "policy_response",
+      "label": "policy response",
+      "submodel": "accident_risk_safety",
+      "x": 711.9,
+      "y": 708.1,
+      "color": "#ef4444"
+    }
+  ],
+  "edges": [
+    {
+      "from": "climate_change",
+      "to": "driver_contribution",
+      "polarity": "+",
+      "label": "reduced visibility, impaired decision-making (authoritative CLD)"
+    },
+    {
+      "from": "climate_change",
+      "to": "infrastructure_condition",
+      "polarity": "-",
+      "label": "extreme-weather/temperature damage (authoritative CLD)"
+    },
+    {
+      "from": "economy",
+      "to": "climate_change",
+      "polarity": "+",
+      "label": "economic damage of climate change (authoritative CLD)"
+    },
+    {
+      "from": "economy",
+      "to": "driver_contribution",
+      "polarity": "+",
+      "label": "budget allocated to road safety lowers risky driving (authoritative CLD)"
+    },
+    {
+      "from": "accidents",
+      "to": "economy",
+      "polarity": "-",
+      "label": "economic loss due to accidents (authoritative CLD)"
+    },
+    {
+      "from": "economy",
+      "to": "vehicle_conditions",
+      "polarity": "+",
+      "label": "vehicle safety equipment, maintenance (authoritative CLD)"
+    },
+    {
+      "from": "vehicle_conditions",
+      "to": "accidents",
+      "polarity": "-",
+      "label": "vehicle safety reduces crashes (authoritative CLD)"
+    },
+    {
+      "from": "driver_contribution",
+      "to": "accidents",
+      "polarity": "+",
+      "label": "speed, DUI, distraction (authoritative CLD)"
+    },
+    {
+      "from": "infrastructure_condition",
+      "to": "accidents",
+      "polarity": "+",
+      "label": "compromised safety from damaged infrastructure (authoritative CLD)"
+    },
+    {
+      "from": "economy",
+      "to": "infrastructure_condition",
+      "polarity": "+",
+      "label": "infrastructure investment (authoritative CLD)"
+    },
+    {
+      "from": "climate_change",
+      "to": "snowfall",
+      "polarity": "+",
+      "label": "warming raises heavy-snow frequency (Li 2026; Alirezaei 2017)"
+    },
+    {
+      "from": "snowfall",
+      "to": "snow_on_road",
+      "polarity": "+",
+      "label": "snowfall accumulates on road/shoulder"
+    },
+    {
+      "from": "wind_speed",
+      "to": "snow_on_road",
+      "polarity": "+",
+      "label": "wind-blown drifting onto carriageway (mitigated by side clearance)"
+    },
+    {
+      "from": "side_clearance_width",
+      "to": "snow_on_road",
+      "polarity": "-",
+      "label": "wider cleared shoulder / snow fence captures drift (dataset; snow-fence lever)"
+    },
+    {
+      "from": "air_temperature",
+      "to": "black_ice_mass",
+      "polarity": "-",
+      "label": "sub-freezing road temp enables freezing (Hong&Yun RT<1C)"
+    },
+    {
+      "from": "wind_speed",
+      "to": "black_ice_mass",
+      "polarity": "-",
+      "label": "wind raises evaporation, lowers surface moisture (Dalton, Hong&Yun)"
+    },
+    {
+      "from": "snow_on_road",
+      "to": "friction_mu",
+      "polarity": "-",
+      "label": "snow cover lowers tyre-road adhesion (Wang 2024)"
+    },
+    {
+      "from": "black_ice_mass",
+      "to": "friction_mu",
+      "polarity": "-",
+      "label": "ice lowers mu toward 0.1-0.2 (Wang 2024; Du 2026)"
+    },
+    {
+      "from": "friction_mu",
+      "to": "road_condition_index",
+      "polarity": "+",
+      "label": "higher mu = better road condition"
+    },
+    {
+      "from": "road_condition_index",
+      "to": "accident_risk",
+      "polarity": "-",
+      "label": "poor surface raises risk (dataset top driver)"
+    },
+    {
+      "from": "snow_on_road",
+      "to": "infrastructure_condition",
+      "polarity": "-",
+      "label": "snow-laden / drifted road degrades usable infrastructure"
+    },
+    {
+      "from": "snowfall",
+      "to": "accident_risk",
+      "polarity": "+",
+      "label": "strongest dataset driver of accident risk"
+    },
+    {
+      "from": "vehicle_speed",
+      "to": "accident_risk",
+      "polarity": "+",
+      "label": "centrifugal/braking demand rises with v^2 (Wang; dataset 2nd driver)"
+    },
+    {
+      "from": "side_clearance_width",
+      "to": "accident_risk",
+      "polarity": "-",
+      "label": "recovery/run-off margin (dataset 3rd driver)"
+    },
+    {
+      "from": "air_temperature",
+      "to": "accident_risk",
+      "polarity": "-",
+      "label": "colder raises ice risk (dataset 5th driver)"
+    },
+    {
+      "from": "friction_mu",
+      "to": "safety_degree_rco",
+      "polarity": "+",
+      "label": "higher mu shortens braking distance, raises Rco (Du 2026)"
+    },
+    {
+      "from": "vehicle_speed",
+      "to": "safety_degree_rco",
+      "polarity": "-",
+      "label": "higher speed shortens TTC, lowers Rco (Du 2026)"
+    },
+    {
+      "from": "safety_degree_rco",
+      "to": "safety_level",
+      "polarity": "+",
+      "label": "car-following safety degree maps to safety level"
+    },
+    {
+      "from": "road_condition_index",
+      "to": "safety_level",
+      "polarity": "+",
+      "label": "surface state component of safety level"
+    },
+    {
+      "from": "accident_risk",
+      "to": "accidents",
+      "polarity": "+",
+      "label": "risk x exposure produces accidents"
+    },
+    {
+      "from": "traffic_congestion",
+      "to": "accident_risk",
+      "polarity": "+",
+      "label": "shorter headway raises rear-end risk on ice (Hong&Yun 9x braking)"
+    },
+    {
+      "from": "accidents",
+      "to": "crash_cost",
+      "polarity": "+",
+      "label": "fatality/injury/PDO valuation (Alirezaei)"
+    },
+    {
+      "from": "crash_cost",
+      "to": "economy",
+      "polarity": "-",
+      "label": "crash losses drain GDP"
+    },
+    {
+      "from": "economy",
+      "to": "road_safety_budget",
+      "polarity": "+",
+      "label": "GDP share funds safety/maintenance"
+    },
+    {
+      "from": "road_safety_budget",
+      "to": "winter_maintenance_budget",
+      "polarity": "+",
+      "label": "allocates winter ops funding"
+    },
+    {
+      "from": "accidents",
+      "to": "policy_response",
+      "polarity": "+",
+      "label": "crashes above tolerable threshold intensify response (Goh)"
+    },
+    {
+      "from": "safety_level",
+      "to": "warning_intensity",
+      "polarity": "-",
+      "label": "low safety triggers public warnings (Hong&Yun)"
+    },
+    {
+      "from": "safety_level",
+      "to": "road_closure_fraction",
+      "polarity": "-",
+      "label": "very low safety triggers closure (Zischg)"
+    },
+    {
+      "from": "snow_on_road",
+      "to": "salting_plowing_rate",
+      "polarity": "+",
+      "label": "snow accumulation triggers dispatch (Zhang demand gap)"
+    },
+    {
+      "from": "winter_maintenance_budget",
+      "to": "salt_inventory",
+      "polarity": "+",
+      "label": "funds replenish de-icer stock"
+    },
+    {
+      "from": "salt_inventory",
+      "to": "salting_plowing_rate",
+      "polarity": "+",
+      "label": "available material enables treatment (Huling&Miles depletion)"
+    },
+    {
+      "from": "salting_plowing_rate",
+      "to": "snow_on_road",
+      "polarity": "-",
+      "label": "plowing removes snow"
+    },
+    {
+      "from": "salting_plowing_rate",
+      "to": "friction_mu",
+      "polarity": "+",
+      "label": "salt/sand restores adhesion (Wang treatment loop)"
+    },
+    {
+      "from": "salting_plowing_rate",
+      "to": "salt_inventory",
+      "polarity": "-",
+      "label": "treatment depletes inventory (consumable)"
+    },
+    {
+      "from": "dynamic_speed_limit",
+      "to": "vehicle_speed",
+      "polarity": "+",
+      "label": "VMS limit sets actual speed; lower limit lowers speed (Wang Eq10)"
+    },
+    {
+      "from": "friction_mu",
+      "to": "dynamic_speed_limit",
+      "polarity": "+",
+      "label": "lower mu -> lower safe speed limit (Wang v=f(R,mu))"
+    },
+    {
+      "from": "warning_intensity",
+      "to": "vehicle_speed",
+      "polarity": "-",
+      "label": "warnings induce voluntary slowing (Hong&Yun countermeasure)"
+    },
+    {
+      "from": "warning_intensity",
+      "to": "driver_contribution",
+      "polarity": "-",
+      "label": "awareness lowers risky behaviour (Kizito sensitization)"
+    }
+  ],
+  "loops": [
+    {
+      "id": "B1",
+      "type": "balancing",
+      "nodes": [
+        "climate_change",
+        "infrastructure_condition",
+        "accidents",
+        "economy",
+        "road_safety_budget"
+      ],
+      "story": "AUTHORITATIVE B1 (climate-infrastructure-accident-economy). Climate change degrades infrastructure condition and raises driver contribution, increasing accidents; accidents drain the economy; a weaker economy funds less road-safety/infrastructure investment, but as accidents rise the economy also reduces VMT and GHG, limiting further climate forcing. Self-limiting adjustment branch reconciling Alirezaei B1/B2 with the project CLD."
+    },
+    {
+      "id": "B2",
+      "type": "balancing",
+      "nodes": [
+        "climate_change",
+        "economy"
+      ],
+      "story": "AUTHORITATIVE B2 (climate-economy-VMT). Climate change damages the economy and cancels trips, lowering VMT; lower VMT cuts transport GHG emissions, which limits further climate change. The carbon-climate self-limiting loop (Alirezaei DICE structure)."
+    },
+    {
+      "id": "B3",
+      "type": "balancing",
+      "nodes": [
+        "infrastructure_condition",
+        "accidents",
+        "economy"
+      ],
+      "story": "AUTHORITATIVE B3 (infrastructure repair). Damaged infrastructure raises accidents; accidents cut the economy; the economy funds infrastructure repair, restoring condition and lowering accidents. Goal-seeking on infrastructure quality."
+    },
+    {
+      "id": "R1",
+      "type": "reinforcing",
+      "nodes": [
+        "economy",
+        "vehicle_conditions",
+        "accidents"
+      ],
+      "story": "AUTHORITATIVE R1 (economy-vehicle safety). A stronger economy funds vehicle safety equipment/maintenance (winter tyres, ABS, chains) which lowers accidents, reducing economic loss and further strengthening the economy and safety spending - virtuous when positive, vicious when negative."
+    },
+    {
+      "id": "R2",
+      "type": "reinforcing",
+      "nodes": [
+        "driver_contribution",
+        "accidents",
+        "economy",
+        "road_safety_budget"
+      ],
+      "story": "AUTHORITATIVE R2 (driver behaviour-accidents). Higher driver contribution (speed/distraction) raises accidents, which erode the economy and the road-safety budget that would have curbed risky driving, reinforcing the accident dynamic."
+    },
+    {
+      "id": "B4",
+      "type": "balancing",
+      "nodes": [
+        "snow_on_road",
+        "salting_plowing_rate",
+        "salt_inventory"
+      ],
+      "story": "WINTER OPERATIONS (de-icing dispatch). Snow accumulation opens a demand gap that triggers plowing/salting; treatment removes snow and restores friction, closing the gap. Delayed by dispatch/travel time and capped by salt inventory depletion (Zhang material-delivery loop + Huling&Miles consumable depletion)."
+    },
+    {
+      "id": "B5",
+      "type": "balancing",
+      "nodes": [
+        "friction_mu",
+        "dynamic_speed_limit",
+        "vehicle_speed",
+        "accident_risk",
+        "accidents",
+        "safety_level"
+      ],
+      "story": "DYNAMIC SPEED CONTROL. Falling friction lowers the safe speed; the dynamic-limit system (Wang Eq10) reduces actual vehicle speed, which lowers accident risk and raises safety level, suppressing accidents. Goal-seeking winter-management loop."
+    },
+    {
+      "id": "B6",
+      "type": "balancing",
+      "nodes": [
+        "safety_level",
+        "warning_intensity",
+        "vehicle_speed",
+        "accident_risk"
+      ],
+      "story": "WARNING/AWARENESS. Low computed safety level triggers public storm warnings that induce voluntary slowing and lower driver contribution, raising safety. Mirrors Kizito sensitization loops and Hong&Yun's most-recommended countermeasure (early warning to reduce speed)."
+    },
+    {
+      "id": "B7",
+      "type": "balancing",
+      "nodes": [
+        "safety_level",
+        "road_closure_fraction",
+        "accidents"
+      ],
+      "story": "CLOSURE-EXPOSURE (Zischg). When safety level collapses, road closure removes exposed vehicle-km, driving realized accidents toward zero. The strongest, most reactive disaster-prevention control."
+    },
+    {
+      "id": "R3",
+      "type": "reinforcing",
+      "nodes": [
+        "accidents",
+        "traffic_congestion",
+        "accident_risk"
+      ],
+      "story": "CONGESTION-INCIDENT CASCADE. Accidents and slow snow clearance raise congestion, shortening inter-vehicle headway relative to the up-to-9x extended black-ice braking distance (Hong&Yun), which raises rear-end risk and further accidents/blockage - a vicious storm-day pile-up loop the prevention levers must break."
+    }
+  ]
+}

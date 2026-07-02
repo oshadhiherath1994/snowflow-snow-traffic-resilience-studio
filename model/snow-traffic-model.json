@@ -1,0 +1,122 @@
+{
+  "name": "Snow-Traffic SD Tool 2 — Forecast & Resilience Model",
+  "version": "2.0.0",
+  "description": "A friendlier, forecast-oriented System Dynamics model of winter snow-road traffic disruption and safety. Reproduces the project's authoritative macro causal-loop structure and embeds a quantified winter hazard engine (snow accumulation, black-ice, friction, car-following safety) plus a data-grounded TRAFFIC RESILIENCE / speed-retention outcome. Calibrated on the updated expressway dataset (data_new, 740 obs; speed-difference target; standardised OLS R2=0.44; strongest drivers Snowfall>Reference Speed>Side Clearance>Side Margin>Road Condition>Temperature). Time unit: days over one winter season (extend stop time for multi-season runs).",
+  "time": { "start": 0, "stop": 120, "dt": 0.125, "method": "euler", "units": "days" },
+
+  "params": [
+    { "id": "salting_plowing_capacity", "value": 30, "label": "Plowing / salting capacity", "unit": "lane-km/h", "min": 0, "max": 100, "step": 1, "lever": true, "group": "Winter operations", "description": "Maximum treatment intensity of the plow/salt fleet, dispatched when snow or ice exceeds the trigger." },
+    { "id": "winter_maintenance_budget_share", "value": 0.4, "label": "Maintenance budget share", "unit": "fraction", "min": 0, "max": 1, "step": 0.05, "lever": true, "group": "Winter operations", "description": "Share of the road-safety budget allocated to de-icer procurement and fleet (caps salt resupply)." },
+    { "id": "snow_fence_clearance", "value": 1.75, "label": "Side clearance / snow-fence width", "unit": "m", "min": 0.75, "max": 5, "step": 0.25, "lever": true, "group": "Investment", "description": "Cleared-shoulder width and snow-fencing that capture wind-blown drift and provide run-off recovery margin (dataset top-3 risk reducer)." },
+    { "id": "winter_equip_subsidy", "value": 0.0, "label": "Winter-equipment subsidy / mandate", "unit": "coverage 0-1", "min": 0, "max": 1, "step": 0.05, "lever": true, "group": "Investment", "description": "Subsidy/mandate raising winter-tyre, chain and ABS penetration of the fleet (raises Vehicle conditions)." },
+    { "id": "speed_limit_policy", "value": 80, "label": "Winter speed-limit cap", "unit": "km/h", "min": 30, "max": 90, "step": 5, "lever": true, "group": "Speed & behaviour", "description": "Variable-message-sign maximum speed; the realised limit is min(this, friction-safe speed)." },
+    { "id": "warning_policy_gain", "value": 0.5, "label": "Public-warning aggressiveness", "unit": "gain 0-1", "min": 0, "max": 1, "step": 0.05, "lever": true, "group": "Speed & behaviour", "description": "How strongly storm / black-ice early warnings are issued as hazard rises (induces voluntary slowing & trip cancellation)." },
+    { "id": "closure_policy_gain", "value": 0.5, "label": "Road-closure readiness", "unit": "gain 0-1", "min": 0, "max": 1, "step": 0.05, "lever": true, "group": "Speed & behaviour", "description": "Willingness to close the network during extreme events; removes exposed vehicle-km." },
+    { "id": "storm_intensity", "value": 1.0, "label": "Storm-season intensity", "unit": "x", "min": 0, "max": 2.5, "step": 0.1, "lever": true, "group": "Scenario / weather", "description": "Scales the severity of the season's snow storms (scenario knob)." },
+    { "id": "base_temperature", "value": 1.0, "label": "Baseline air temperature", "unit": "C", "min": -8, "max": 6, "step": 0.5, "lever": true, "group": "Scenario / weather", "description": "Season mean air temperature; lower = more freezing / black ice." },
+    { "id": "desired_speed", "value": 85, "label": "Free-flow desired speed", "unit": "km/h", "min": 50, "max": 110, "step": 5, "lever": true, "group": "Speed & behaviour", "description": "Speed drivers would choose absent limits/warnings (dataset mean ~80)." },
+
+    { "id": "cold_amplitude", "value": 5.0, "label": "Seasonal cold amplitude", "unit": "C", "min": 0, "max": 12, "step": 0.5, "lever": false, "group": "Constants", "description": "Half-range of the seasonal temperature swing (coldest mid-season)." },
+    { "id": "base_wind", "value": 2.8, "label": "Baseline wind speed", "unit": "m/s", "min": 0, "max": 8, "step": 0.1, "lever": false, "group": "Constants", "description": "Mean wind speed (dataset mean 2.85)." },
+    { "id": "curve_radius", "value": 400, "label": "Representative curve radius", "unit": "m", "min": 100, "max": 1500, "step": 50, "lever": false, "group": "Constants", "description": "Geometry used in the friction-limited safe-speed lookup (Wang 2024)." },
+    { "id": "normal_crash_rate", "value": 0.30, "label": "Baseline crash rate", "unit": "crashes/Mveh-km", "min": 0, "max": 2, "step": 0.05, "lever": false, "group": "Constants", "description": "Dry-road crash rate per million vehicle-km, multiplied by the weather risk factor." },
+    { "id": "Sr", "value": 1.56, "label": "Relative risk factor (icy/snow)", "unit": "-", "min": 1, "max": 3, "step": 0.01, "lever": false, "group": "Constants", "description": "Du 2026 car-following risk coefficient (1.56 icy/snow, 2.03 wet, 2.95 rain+snow)." },
+    { "id": "t1", "value": 0.30, "label": "Perception delay t1", "unit": "s", "min": 0, "max": 1, "step": 0.05, "lever": false, "group": "Constants", "description": "Du 2026 braking-chain reaction delay." },
+    { "id": "t2", "value": 0.15, "label": "Actuation delay t2", "unit": "s", "min": 0, "max": 1, "step": 0.05, "lever": false, "group": "Constants", "description": "Du 2026 braking-chain build-up delay." },
+    { "id": "transport_safety_gdp_share", "value": 0.02, "label": "Safety budget GDP share", "unit": "fraction", "min": 0, "max": 0.1, "step": 0.005, "lever": false, "group": "Constants", "description": "Fraction of economic output funding the road-safety/maintenance budget." },
+    { "id": "infra_budget_share", "value": 0.4, "label": "Infrastructure budget share", "unit": "fraction", "min": 0, "max": 1, "step": 0.05, "lever": false, "group": "Constants", "description": "Share of road-safety budget going to infrastructure investment." },
+    { "id": "avg_cost_per_crash", "value": 0.08, "label": "Average cost per crash", "unit": "M USD", "min": 0, "max": 1, "step": 0.01, "lever": false, "group": "Constants", "description": "Severity-weighted crash cost (Alirezaei 2017 / NHTSA valuations)." },
+    { "id": "fatality_share", "value": 0.04, "label": "Fatal share of crashes", "unit": "fraction", "min": 0, "max": 0.3, "step": 0.01, "lever": false, "group": "Constants", "description": "Fraction of winter crashes that are fatal (Ihueze 2018 severity mix, region-adjusted)." }
+  ],
+
+  "lookups": {
+    "mu_snow": { "x": [0, 1, 2, 5, 10, 20, 40], "y": [0.75, 0.6, 0.5, 0.4, 0.33, 0.28, 0.25], "comment": "tyre-road friction vs snow depth on road (cm) (Wang 2024 regimes)" },
+    "mu_ice_factor": { "x": [0, 5, 10, 30, 60, 120, 200], "y": [1.0, 0.85, 0.7, 0.45, 0.3, 0.22, 0.18], "comment": "multiplicative friction reduction from black-ice mass (g/m2)" },
+    "wang_safe_speed": { "x": [0.1, 0.15, 0.2, 0.3, 0.35, 0.4, 0.5, 0.75], "y": [54.6, 57, 59.8, 63, 65, 67, 72, 85], "comment": "friction-limited safe speed (km/h) at R=400 m (Wang 2024 lateral-instability table)" }
+  },
+
+  "stocks": [
+    { "id": "snow_on_road", "label": "Snow on road", "unit": "cm", "init": "0", "min": 0, "max": 80, "group": "road_surface", "inflows": ["snow_deposition"], "outflows": ["snow_removal"], "description": "Accumulated snow depth on carriageway/shoulder (dataset 'Snow Height'). Hazard threshold ~15 cm." },
+    { "id": "black_ice_mass", "label": "Black-ice mass", "unit": "g/m2", "init": "0", "min": 0, "max": 500, "group": "road_surface", "inflows": ["ice_freezing"], "outflows": ["ice_melt_treatment"], "description": "Mass of black ice on the surface; forms when road temperature is below the freezing threshold (Hong & Yun 2024). Winter mean ~60 g/m2." },
+    { "id": "salt_inventory", "label": "De-icer inventory", "unit": "tonnes", "init": "500", "min": 0, "max": 1000, "group": "prevention_logistics", "inflows": ["salt_delivery_rate"], "outflows": ["salt_consumption"], "description": "Consumable salt/sand/brine stock; depleted by treatment, refilled from the maintenance budget (Zhang 2021; Huling & Miles 2015)." },
+    { "id": "economy", "label": "Economic output / fund", "unit": "M USD", "init": "15000", "min": 0, "group": "economic_consequence", "inflows": ["gdp_growth"], "outflows": ["economic_loss"], "description": "Regional economic activity / available funds; drained by crash, congestion and climate costs; funds the safety budget (authoritative Economy node)." },
+    { "id": "infrastructure_condition", "label": "Infrastructure condition", "unit": "index 0-1", "init": "0.80", "min": 0, "max": 1, "group": "road_surface", "inflows": ["infra_investment"], "outflows": ["infra_degradation"], "description": "Serviceability of winter road infrastructure; degraded by climate damage & use, improved by investment (authoritative node)." },
+    { "id": "vehicle_conditions", "label": "Vehicle conditions", "unit": "index 0-1", "init": "0.60", "min": 0, "max": 1, "group": "accident_risk_safety", "inflows": ["vehicle_safety_investment"], "outflows": [], "description": "Winter-readiness of the fleet (winter tyres, ABS, chains); raised by subsidy/economy, lowers crashes (authoritative node)." },
+    { "id": "climate_change", "label": "Climate baseline state", "unit": "index 0-1", "init": "0.30", "min": 0, "max": 1, "group": "climate_weather", "inflows": ["climate_forcing"], "outflows": ["climate_relaxation"], "description": "Exogenous climate baseline in slow equilibrium — a steady climate forcing inflow balanced by a relaxation outflow holds it near 0.30; it raises heavy-snow frequency and infrastructure damage. The transport-emissions feedback has been removed from the model." },
+    { "id": "cumulative_fatalities", "label": "Cumulative fatalities", "unit": "persons", "init": "0", "min": 0, "group": "economic_consequence", "inflows": ["fatality_accrual"], "outflows": [], "description": "Running total of winter-road fatalities (accounting/outcome stock)." },
+    { "id": "accumulated_delay", "label": "Accumulated travel delay", "unit": "k veh-h", "init": "0", "min": 0, "group": "traffic_exposure", "inflows": ["delay_accrual"], "outflows": ["delay_recovery"], "description": "Backlog of traffic delay building up from winter congestion and slow-downs; drains as conditions ease. The Traffic & Exposure state variable." }
+  ],
+
+  "auxiliaries": [
+    { "id": "storm", "label": "Storm forcing", "unit": "0-1", "group": "climate_weather", "eq": "exp(-((time-25)/4)^2) + 1.3*exp(-((time-58)/5)^2) + 0.9*exp(-((time-95)/4)^2)" },
+    { "id": "air_temperature", "label": "Air temperature", "unit": "C", "group": "climate_weather", "eq": "base_temperature - cold_amplitude*cos(2*3.141592653589793*(time-60)/120)" },
+    { "id": "snowfall", "label": "Snowfall", "unit": "mm/24h", "group": "climate_weather", "eq": "storm_intensity*(1 + 0.8*climate_change)*9*storm" },
+    { "id": "wind_speed", "label": "Wind speed", "unit": "m/s", "group": "climate_weather", "eq": "base_wind + 2.5*storm" },
+    { "id": "road_temperature", "label": "Road-surface temperature", "unit": "C", "group": "road_surface", "eq": "air_temperature - 1.0" },
+    { "id": "freeze_threshold", "label": "Freezing threshold", "unit": "C", "group": "road_surface", "eq": "if_then_else(snowfall > 0.1, 0, 1)" },
+    { "id": "friction_mu", "label": "Road friction (mu)", "unit": "-", "group": "road_surface", "eq": "clamp(mu_snow(snow_on_road)*mu_ice_factor(black_ice_mass), 0.1, 0.75)" },
+    { "id": "road_condition_index", "label": "Road condition index", "unit": "0-1", "group": "road_surface", "eq": "clamp(((friction_mu-0.10)/0.65)*clamp(1 - snow_on_road/30, 0, 1), 0, 1)" },
+    { "id": "side_clearance_width", "label": "Side clearance width", "unit": "m", "group": "road_surface", "eq": "snow_fence_clearance" },
+    { "id": "hazard_index", "label": "Road hazard index", "unit": "0-1", "group": "road_surface", "eq": "clamp(0.4*clamp(snow_on_road/15,0,1) + 0.3*clamp(black_ice_mass/60,0,1) + 0.3*(1 - road_condition_index), 0, 1)" },
+
+    { "id": "dynamic_speed_limit", "label": "Dynamic speed limit", "unit": "km/h", "group": "prevention_logistics", "eq": "min(speed_limit_policy, wang_safe_speed(friction_mu))" },
+    { "id": "warning_intensity", "label": "Public warning intensity", "unit": "0-1", "group": "prevention_logistics", "eq": "warning_policy_gain*clamp((hazard_index-0.25)/0.5, 0, 1)" },
+    { "id": "road_closure_fraction", "label": "Road closure fraction", "unit": "0-1", "group": "prevention_logistics", "eq": "closure_policy_gain*clamp((hazard_index-0.65)/0.3, 0, 1)" },
+    { "id": "dispatch_trigger", "label": "Treatment dispatch trigger", "unit": "0-1", "group": "prevention_logistics", "eq": "clamp(max((snow_on_road-1)/3, (black_ice_mass-10)/30), 0, 1)" },
+    { "id": "material_availability", "label": "De-icer availability", "unit": "0-1", "group": "prevention_logistics", "eq": "clamp(salt_inventory/50, 0, 1)" },
+    { "id": "salting_plowing_rate", "label": "Salting/plowing rate", "unit": "lane-km/h", "group": "prevention_logistics", "eq": "salting_plowing_capacity*dispatch_trigger*material_availability" },
+
+    { "id": "trip_cancellation", "label": "Trip cancellation", "unit": "0-1", "group": "traffic_exposure", "eq": "clamp(0.6*clamp(snowfall/10,0,1) + 0.5*warning_intensity + road_closure_fraction, 0, 0.95)" },
+    { "id": "effective_exposure", "label": "Effective travel exposure", "unit": "index 0-1", "group": "traffic_exposure", "eq": "1 - trip_cancellation" },
+    { "id": "traffic_congestion", "label": "Traffic congestion", "unit": "index", "group": "traffic_exposure", "eq": "clamp(0.15*effective_exposure/clamp(infrastructure_condition,0.3,1) + 0.25*hazard_index, 0.03, 1.08)" },
+    { "id": "vehicle_speed", "label": "Mean vehicle speed", "unit": "km/h", "group": "accident_risk_safety", "eq": "min(desired_speed, dynamic_speed_limit)*(1 - 0.15*warning_intensity)*(1 - 0.30*traffic_congestion)" },
+
+    { "id": "time_headway", "label": "Time headway (TH)", "unit": "s", "group": "accident_risk_safety", "eq": "clamp(2.0*(1 - 0.6*traffic_congestion), 0.6, 3.0)" },
+    { "id": "v_ms", "label": "Speed (m/s)", "unit": "m/s", "group": "accident_risk_safety", "eq": "vehicle_speed/3.6" },
+    { "id": "ttse", "label": "Emergency stop time (TTSe)", "unit": "s", "group": "accident_risk_safety", "eq": "v_ms/(friction_mu*9.81)" },
+    { "id": "ttsf", "label": "Following stop time (TTSf)", "unit": "s", "group": "accident_risk_safety", "eq": "v_ms/(friction_mu*9.81) + 0.5*(t1+t2)" },
+    { "id": "ttc", "label": "Time-to-collision (TTC)", "unit": "s", "group": "accident_risk_safety", "eq": "clamp(time_headway*(0.4 + friction_mu), 0.3, 5)" },
+    { "id": "des", "label": "Available deceleration (Des)", "unit": "m/s2", "group": "accident_risk_safety", "eq": "clamp(friction_mu*9.81, 1, 8)" },
+    { "id": "risk_du", "label": "Car-following risk (Du)", "unit": "-", "group": "accident_risk_safety", "eq": "(t1+t2)/time_headway + (ttse+ttsf)/(2*Sr*ttc*8) + 1/des" },
+    { "id": "safety_degree_rco", "label": "Car-following safety degree (Rco)", "unit": "0-1", "group": "accident_risk_safety", "eq": "logistic(2.86 - 1.42*risk_du)" },
+    { "id": "safety_level", "label": "Safety level", "unit": "0-100", "group": "accident_risk_safety", "eq": "100*clamp(0.6*safety_degree_rco + 0.4*road_condition_index, 0, 1)" },
+    { "id": "speed_loss_fraction", "label": "Speed loss fraction", "unit": "0-1", "group": "traffic_exposure", "eq": "clamp(0.04 + 0.5*clamp(snowfall/8,0,1.2) + 0.25*(1 - road_condition_index) + 0.15*clamp((traffic_congestion-0.1)/0.6,0,1) - 0.12*clamp((side_clearance_width-0.75)/4.25,0,1), 0, 0.7)" },
+    { "id": "speed_retention", "label": "Traffic resilience (speed retained)", "unit": "%", "group": "traffic_exposure", "eq": "100*(1 - speed_loss_fraction)" },
+    { "id": "speed_difference_risk", "label": "Risk — speed difference after 3h", "unit": "km/h", "group": "accident_risk_safety", "eq": "-speed_loss_fraction*80" },
+
+    { "id": "risk_base", "label": "Baseline accident risk", "unit": "0-1.5", "group": "accident_risk_safety", "eq": "clamp(0.10 + 0.50*clamp(snowfall/10,0,1.2) + 0.30*clamp((vehicle_speed-40)/45,0,1) + 0.18*clamp((traffic_congestion-0.1)/0.6,0,1) - 0.22*clamp((side_clearance_width-0.75)/4.25,0,1) - 0.25*road_condition_index - 0.12*clamp((air_temperature+5)/12,0,1), 0, 1.5)" },
+    { "id": "accident_risk", "label": "Accident risk", "unit": "-", "group": "accident_risk_safety", "eq": "risk_base*(1.5 - safety_degree_rco)" },
+    { "id": "road_safety_budget", "label": "Road-safety budget", "unit": "M USD/day", "group": "economic_consequence", "eq": "economy*transport_safety_gdp_share/365" },
+    { "id": "budget_safety_norm", "label": "Safety-budget adequacy", "unit": "0-1", "group": "economic_consequence", "eq": "clamp(road_safety_budget/0.9, 0, 1)" },
+    { "id": "winter_maintenance_budget", "label": "Winter maintenance budget", "unit": "M USD/day", "group": "prevention_logistics", "eq": "road_safety_budget*winter_maintenance_budget_share" },
+    { "id": "driver_contribution", "label": "Driver contribution", "unit": "0-1", "group": "accident_risk_safety", "eq": "clamp(0.5 + 0.4*climate_change - 0.3*warning_intensity - 0.2*budget_safety_norm, 0, 1)" },
+    { "id": "accident_rate", "label": "Accident rate", "unit": "crashes/Mveh-km", "group": "accident_risk_safety", "eq": "normal_crash_rate*(1 + 4*accident_risk)*(1 - 0.4*vehicle_conditions)*(0.6 + 0.8*driver_contribution)" },
+    { "id": "accidents", "label": "Accidents", "unit": "crashes/day", "group": "accident_risk_safety", "eq": "accident_rate*5*effective_exposure*(1 - road_closure_fraction)" },
+
+    { "id": "crash_cost", "label": "Crash economic loss", "unit": "M USD/day", "group": "economic_consequence", "eq": "accidents*avg_cost_per_crash" },
+    { "id": "congestion_cost", "label": "Congestion cost", "unit": "M USD/day", "group": "economic_consequence", "eq": "traffic_congestion*5*effective_exposure*0.02" },
+    { "id": "mobility_loss", "label": "Lost-mobility cost", "unit": "M USD/day", "group": "economic_consequence", "eq": "trip_cancellation*5*0.05" },
+    { "id": "climate_economic_damage", "label": "Climate economic damage", "unit": "M USD/day", "group": "economic_consequence", "eq": "climate_change*climate_change*0.5" }
+  ],
+
+  "flows": [
+    { "id": "snow_deposition", "label": "Snow deposition", "unit": "cm/day", "group": "road_surface", "eq": "0.5*snowfall + 0.1*wind_speed*(1 - 0.7*clamp((side_clearance_width-0.75)/4.25,0,1))*(snowfall > 0.3)" },
+    { "id": "snow_removal", "label": "Snow removal", "unit": "cm/day", "group": "road_surface", "eq": "(0.3*salting_plowing_rate + 0.4*max(0, air_temperature))*clamp(snow_on_road/0.5, 0, 1)" },
+    { "id": "ice_freezing", "label": "Ice freezing", "unit": "g/m2/day", "group": "road_surface", "eq": "16*clamp(0.3*snowfall + 0.1*snow_on_road + 0.3, 0, 3)*(road_temperature < freeze_threshold)" },
+    { "id": "ice_melt_treatment", "label": "Ice melt & treatment", "unit": "g/m2/day", "group": "road_surface", "eq": "(6*max(0, air_temperature) + 1.0*salting_plowing_rate + 2)*clamp(black_ice_mass/2, 0, 1)" },
+    { "id": "salt_delivery_rate", "label": "De-icer delivery", "unit": "tonnes/day", "group": "prevention_logistics", "eq": "40*clamp((500 - salt_inventory)/500, 0, 1)*clamp(winter_maintenance_budget/0.3, 0, 1)" },
+    { "id": "salt_consumption", "label": "De-icer consumption", "unit": "tonnes/day", "group": "prevention_logistics", "eq": "0.5*salting_plowing_rate" },
+    { "id": "gdp_growth", "label": "GDP growth", "unit": "M USD/day", "group": "economic_consequence", "eq": "economy*0.02/365" },
+    { "id": "economic_loss", "label": "Economic loss", "unit": "M USD/day", "group": "economic_consequence", "eq": "crash_cost + congestion_cost + climate_economic_damage + mobility_loss" },
+    { "id": "infra_degradation", "label": "Infrastructure degradation", "unit": "1/day", "group": "road_surface", "eq": "0.0008*climate_change + 0.0005*clamp(snow_on_road/15,0,1) + 0.0006*effective_exposure/clamp(infrastructure_condition,0.3,1)" },
+    { "id": "infra_investment", "label": "Infrastructure investment", "unit": "1/day", "group": "road_surface", "eq": "(0.01*clamp(road_safety_budget*infra_budget_share/0.4,0,1) + 0.0008*clamp((snow_fence_clearance-0.75)/4.25,0,1))*(1 - infrastructure_condition)" },
+    { "id": "vehicle_safety_investment", "label": "Vehicle-safety investment", "unit": "1/day", "group": "accident_risk_safety", "eq": "0.02*(clamp(0.5 + 0.4*winter_equip_subsidy + 0.2*budget_safety_norm, 0, 1) - vehicle_conditions)" },
+    { "id": "fatality_accrual", "label": "Fatality accrual", "unit": "persons/day", "group": "economic_consequence", "eq": "accidents*fatality_share*1.1" },
+    { "id": "delay_accrual", "label": "Delay accrual", "unit": "k veh-h/day", "group": "traffic_exposure", "eq": "(traffic_congestion + 2*speed_loss_fraction)*6" },
+    { "id": "delay_recovery", "label": "Delay recovery", "unit": "k veh-h/day", "group": "traffic_exposure", "eq": "accumulated_delay*0.35" },
+    { "id": "climate_forcing", "label": "Climate forcing", "unit": "index/day", "group": "climate_weather", "eq": "0.002" },
+    { "id": "climate_relaxation", "label": "Climate relaxation", "unit": "index/day", "group": "climate_weather", "eq": "climate_change*0.0066667" }
+  ],
+
+  "outcomes": ["speed_difference_risk", "speed_retention", "safety_level", "accidents", "snow_on_road", "black_ice_mass", "friction_mu", "vehicle_speed", "salt_inventory", "accumulated_delay", "economic_loss", "crash_cost", "mobility_loss", "congestion_cost", "cumulative_fatalities", "hazard_index", "accident_risk"]
+}

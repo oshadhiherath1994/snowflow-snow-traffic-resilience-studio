@@ -1,0 +1,19 @@
+{
+  "name": "snowflow-sd-tool-2",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SnowFlow — Snow-Traffic Resilience Studio (Tool 2). A friendlier, light-themed System Dynamics tool for winter-road traffic resilience, calibrated on the updated expressway dataset. React + Node + C++ engine, PySD-grounded. Zero npm dependencies.",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server/index.mjs",
+    "dev": "node server/index.mjs",
+    "test:engine": "node engine/js/_test.mjs",
+    "build:graphs": "node scripts/build-graphs.mjs",
+    "build:vensim": "node scripts/to-vensim.mjs",
+    "validate": "node scripts/validate-model.mjs",
+    "build:cpp": "cmake -S engine/cpp -B engine/cpp/build -DCMAKE_BUILD_TYPE=Release && cmake --build engine/cpp/build --config Release",
+    "validate:pysd": "python pysd-reference/validate.py"
+  },
+  "dependencies": {}
+}
