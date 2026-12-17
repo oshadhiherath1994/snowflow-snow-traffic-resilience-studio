@@ -1,14 +1,17 @@
-// risk.mjs — server wrapper around the data-driven RISK model (3-hour speed difference).
-// Maps a small set of friendly inputs (incl. time of day) onto the model's 31 features,
-// predicts the speed difference, and explains the prediction by per-input contribution.
+// risk.mjs — server wrapper around the data-driven RISK forecasters (3-hour speed difference).
+// v3: serves TWO models side by side. `ridge` (transfer-robust, best
+// leave-one-storm-out accuracy) is the default; `gbm` (gradient-boosted,
+// best in-distribution fit) is selectable per request via {model: "gbm"}.
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { predictGBM, buildVector, riskIndex, riskBand } from "../engine/js/riskModel.mjs";
+import { predictModel, buildVector, riskIndex, riskBand } from "../engine/js/riskModel.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const MODEL = JSON.parse(readFileSync(join(here, "..", "model/risk-model.json"), "utf8"));
-const meta = (f) => MODEL.featureMeta[f];
+const GBM = JSON.parse(readFileSync(join(here, "..", "model/risk-model.json"), "utf8"));
+const RIDGE = JSON.parse(readFileSync(join(here, "..", "model/ridge-model.json"), "utf8"));
+const MODELS = { gbm: GBM, ridge: RIDGE };
+const meta = (f) => GBM.featureMeta[f];
 
 // Friendly, user-facing inputs surfaced in the Risk Forecaster.
 export const FIELDS = [
@@ -52,8 +55,12 @@ function named(inp) {
 }
 const num = (v, d) => (v === undefined || v === null || Number.isNaN(+v) ? d : +v);
 
-function predictRaw(inp) {
-  return predictGBM(MODEL, buildVector(MODEL, named(inp)));
+function pick(inp) {
+  return MODELS[inp && inp.model === "gbm" ? "gbm" : "ridge"];
+}
+function predictRaw(inp, mdl) {
+  const m = mdl || pick(inp);
+  return predictModel(m, buildVector(m, named(inp)));
 }
 
 // Baseline = calm/clear conditions, same time of day, for contribution attribution.
@@ -62,28 +69,27 @@ function baselineFor(inp) {
 }
 
 export function predict(inp = {}) {
-  const speedDiff = predictRaw(inp);
+  const mdl = pick(inp);
+  const speedDiff = predictRaw(inp, mdl);
   const idx = riskIndex(speedDiff);
-  // per-input contribution: effect of moving each field from its calm baseline to the input
   const base = baselineFor(inp);
   const contributions = FIELDS.filter((f) => f.key !== "refSpeed").map((f) => {
     const withField = { ...base, [f.key]: inp[f.key] ?? base[f.key] };
-    const delta = predictRaw(withField) - predictRaw(base);
+    const delta = predictRaw(withField, mdl) - predictRaw(base, mdl);
     return { key: f.key, label: f.label, delta: round(delta, 2) };
   }).filter((c) => Math.abs(c.delta) > 0.05).sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta));
 
-  // 3-hour build-up: risk as the snowfall forecast ramps toward the +3h value
   const horizon = [0, 1, 2, 3].map((h) => {
     const sfNow = num(inp.snowfallNow, 0), sf3 = num(inp.snowfall3h, sfNow);
     const sf = sfNow + (sf3 - sfNow) * (h / 3);
-    const sd = predictRaw({ ...inp, snowfallNow: sf, snowfall3h: sf });
+    const sd = predictRaw({ ...inp, snowfallNow: sf, snowfall3h: sf }, mdl);
     return { hour: h, speedDiff: round(sd, 2), riskIndex: round(riskIndex(sd), 1) };
   });
 
-  return { speedDiff: round(speedDiff, 2), riskIndex: round(idx, 1), band: riskBand(idx), contributions, horizon };
+  return { model: mdl.kind, speedDiff: round(speedDiff, 2), riskIndex: round(idx, 1), band: riskBand(idx), contributions, horizon };
 }
 
-// Aggregate raw feature importances into friendly groups.
+// Aggregate raw feature importances into friendly groups (GBM only).
 function groupedImportance() {
   const map = (f) => {
     if (f.startsWith("Snowfall")) return "Snowfall";
@@ -98,19 +104,25 @@ function groupedImportance() {
     return f;
   };
   const agg = {};
-  for (const { f, v } of MODEL.importance) agg[map(f)] = (agg[map(f)] || 0) + v;
+  for (const { f, v } of GBM.importance) agg[map(f)] = (agg[map(f)] || 0) + v;
   return Object.entries(agg).map(([k, v]) => ({ group: k, importance: round(v, 4) })).sort((a, b) => b.importance - a.importance);
 }
 
 export function riskMeta() {
   return {
-    target: MODEL.target, note: MODEL.note,
-    fields: FIELDS, defaults: DEFAULTS,
-    metrics: MODEL.metrics,
+    target: GBM.target, note: GBM.note,
+    fields: FIELDS, defaults: { ...DEFAULTS, model: "ridge" },
+    // honest accuracy for both deployed models: shuffled-5-fold (in-distribution)
+    // and leave-one-storm-out (transfer to an unseen storm)
+    metrics: { ...GBM.metrics, gbm: { shuffled5_R2: 0.45, loso_R2: 0.21, loso_MAE: 4.5 }, ridge: RIDGE.metrics },
+    models: [
+      { id: "ridge", label: "Ridge (transfer-robust, default)" },
+      { id: "gbm", label: "Gradient boosting (in-season fit)" },
+    ],
     importance: groupedImportance(),
-    hourlyPattern: MODEL.hourlyPattern,
-    predObs: MODEL.predObs,
-    nTrees: MODEL.nTrees,
+    hourlyPattern: GBM.hourlyPattern,
+    predObs: GBM.predObs,
+    nTrees: GBM.nTrees,
   };
 }
 

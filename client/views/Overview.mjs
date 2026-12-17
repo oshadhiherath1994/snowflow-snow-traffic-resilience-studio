@@ -46,7 +46,7 @@ const LAYERS = [
 // difference is purely the effect of the tool's policies (not the weather).
 const POSTURES = [
   { id: "severe_no_policy", label: "No prevention" },
-  { id: "severe_costoptimal", label: "Cost-optimal" },
+  { id: "severe_costoptimal", label: "Intermediate" },
   { id: "severe_prevention", label: "Full prevention" },
 ];
 const IMPACT_METRICS = [

@@ -1,0 +1,43 @@
+{
+ "wet snow": {
+  "n": 112,
+  "MAE": 6.2,
+  "bias": 1.88,
+  "resid_p5": -17.8,
+  "resid_p95": 7.8
+ },
+ "dry snow": {
+  "n": 120,
+  "MAE": 6.21,
+  "bias": 1.22,
+  "resid_p5": -17.6,
+  "resid_p95": 7.9
+ },
+ "freeze": {
+  "n": 36,
+  "MAE": 3.77,
+  "bias": 0.23,
+  "resid_p5": -9.7,
+  "resid_p95": 4.6
+ },
+ "packed snow": {
+  "n": 53,
+  "MAE": 5.38,
+  "bias": -0.13,
+  "resid_p5": -14.0,
+  "resid_p95": 10.5
+ },
+ "no snow flag": {
+  "n": 419,
+  "MAE": 2.78,
+  "bias": -0.08,
+  "resid_p5": -6.4,
+  "resid_p95": 5.7
+ },
+ "_pooled": {
+  "n": 740,
+  "MAE": 4.09,
+  "bias": 0.44,
+  "R2": 0.343
+ }
+}

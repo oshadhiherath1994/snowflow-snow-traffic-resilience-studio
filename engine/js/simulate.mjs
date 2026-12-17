@@ -8,7 +8,7 @@ import { compile, makeLookup } from "./expr.mjs";
 
 // Build a fast, reusable simulator from a model definition.
 export function buildModel(model) {
-  const time = { start: 0, stop: 100, dt: 1, method: "rk4", units: "", ...(model.time || {}) };
+  const time = { start: 0, stop: 100, dt: 1, method: "rk4", units: "", limitOutflows: false, ...(model.time || {}) };
 
   // params: id -> default value
   const paramDefaults = {};
@@ -131,7 +131,17 @@ export function buildModel(model) {
       if (time.method === "euler") {
         const { dStocks } = deriv(stockVals, t);
         const next = {};
-        for (const s of stocks) next[s.id] = stockVals[s.id] + time.dt * dStocks[s.id];
+        for (const s of stocks) {
+          let x = stockVals[s.id] + time.dt * dStocks[s.id];
+          // Optional first-order positivity limiter (time.limitOutflows: true):
+          // stop at the declared floor/ceiling instead of overshooting and
+          // clipping, so a draining stock cannot step below empty within dt.
+          if (time.limitOutflows) {
+            if (s.min !== undefined && x < s.min && dStocks[s.id] < 0) x = s.min;
+            if (s.max !== undefined && x > s.max && dStocks[s.id] > 0) x = s.max;
+          }
+          next[s.id] = x;
+        }
         stockVals = clampAll(next);
       } else {
         // classic RK4

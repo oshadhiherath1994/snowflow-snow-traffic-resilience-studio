@@ -1,0 +1,1237 @@
+{
+ "localTest": {
+  "euler_next": -0.3125,
+  "exact_next": 0.02635,
+  "rk4_next": -0.0313,
+  "clampedTo": 0
+ },
+ "ladder": {
+  "baseline": {
+   "reference": {
+    "method": "rk4",
+    "dt": 0.0078125,
+    "loss": 33.347,
+    "crashes": 137.824,
+    "fatalities": 6.064
+   },
+   "rows": [
+    {
+     "method": "euler",
+     "dt": 0.5,
+     "dLossPct": 0.203,
+     "dCrashPct": -0.198,
+     "dFatalPct": -0.19,
+     "maxSnowErr_cm": 2.9309,
+     "maxSaltErr_t": 6.387,
+     "clipEvents": 32,
+     "steps": 240,
+     "snowClip": {
+      "ev": 31,
+      "maxUndershoot_cm": 3.5787,
+      "mass_cm": 18.4048
+     },
+     "iceClip": {
+      "ev": 1,
+      "maxUndershoot": 2.678
+     }
+    },
+    {
+     "method": "euler",
+     "dt": 0.25,
+     "dLossPct": 0.08,
+     "dCrashPct": 0,
+     "dFatalPct": 0.004,
+     "maxSnowErr_cm": 1.1796,
+     "maxSaltErr_t": 2.62,
+     "clipEvents": 20,
+     "steps": 480,
+     "snowClip": {
+      "ev": 19,
+      "maxUndershoot_cm": 1.186,
+      "mass_cm": 8.3516
+     },
+     "iceClip": {
+      "ev": 1,
+      "maxUndershoot": 1.074
+     }
+    },
+    {
+     "method": "euler",
+     "dt": 0.125,
+     "dLossPct": 0.015,
+     "dCrashPct": 0.004,
+     "dFatalPct": 0.006,
+     "maxSnowErr_cm": 0.3261,
+     "maxSaltErr_t": 1.14,
+     "clipEvents": 34,
+     "steps": 960,
+     "snowClip": {
+      "ev": 33,
+      "maxUndershoot_cm": 0.1357,
+      "mass_cm": 1.5622
+     },
+     "iceClip": {
+      "ev": 1,
+      "maxUndershoot": 0
+     }
+    },
+    {
+     "method": "euler",
+     "dt": 0.0625,
+     "dLossPct": 0.004,
+     "dCrashPct": 0,
+     "dFatalPct": 0.001,
+     "maxSnowErr_cm": 0.0954,
+     "maxSaltErr_t": 0.535,
+     "clipEvents": 1,
+     "steps": 1920,
+     "snowClip": {
+      "ev": 0,
+      "maxUndershoot_cm": 0,
+      "mass_cm": 0
+     },
+     "iceClip": {
+      "ev": 1,
+      "maxUndershoot": 0
+     }
+    },
+    {
+     "method": "euler",
+     "dt": 0.03125,
+     "dLossPct": 0.002,
+     "dCrashPct": 0,
+     "dFatalPct": 0.001,
+     "maxSnowErr_cm": 0.0469,
+     "maxSaltErr_t": 0.266,
+     "clipEvents": 0,
+     "steps": 3840,
+     "snowClip": {
+      "ev": 0,
+      "maxUndershoot_cm": 0,
+      "mass_cm": 0
+     },
+     "iceClip": {
+      "ev": 0,
+      "maxUndershoot": 0
+     }
+    },
+    {
+     "method": "euler",
+     "dt": 0.015625,
+     "dLossPct": 0.001,
+     "dCrashPct": 0,
+     "dFatalPct": 0,
+     "maxSnowErr_cm": 0.0228,
+     "maxSaltErr_t": 0.132,
+     "clipEvents": 0,
+     "steps": 7680,
+     "snowClip": {
+      "ev": 0,
+      "maxUndershoot_cm": 0,
+      "mass_cm": 0
+     },
+     "iceClip": {
+      "ev": 0,
+      "maxUndershoot": 0
+     }
+    },
+    {
+     "method": "euler",
+     "dt": 0.0078125,
+     "dLossPct": 0,
+     "dCrashPct": 0,
+     "dFatalPct": 0,
+     "maxSnowErr_cm": 0.0106,
+     "maxSaltErr_t": 0.066,
+     "clipEvents": 0,
+     "steps": 15360,
+     "snowClip": {
+      "ev": 0,
+      "maxUndershoot_cm": 0,
+      "mass_cm": 0
+     },
+     "iceClip": {
+      "ev": 0,
+      "maxUndershoot": 0
+     }
+    },
+    {
+     "method": "rk4",
+     "dt": 0.5,
+     "dLossPct": 0.073,
+     "dCrashPct": 0.002,
+     "dFatalPct": 0.008,
+     "maxSnowErr_cm": 1.3463,
+     "maxSaltErr_t": 0.821,
+     "clipEvents": 18,
+     "steps": 240,
+     "snowClip": {
+      "ev": 17,
+      "maxUndershoot_cm": 1.343,
+      "mass_cm": 9.5969
+     },
+     "iceClip": {
+      "ev": 1,
+      "maxUndershoot": 0.006
+     }
+    },
+    {
+     "method": "rk4",
+     "dt": 0.25,
+     "dLossPct": 0.017,
+     "dCrashPct": -0.013,
+     "dFatalPct": 0.012,
+     "maxSnowErr_cm": 0.3605,
+     "maxSaltErr_t": 0.168,
+     "clipEvents": 30,
+     "steps": 480,
+     "snowClip": {
+      "ev": 29,
+      "maxUndershoot_cm": 0.2632,
+      "mass_cm": 3.2117
+     },
+     "iceClip": {
+      "ev": 1,
+      "maxUndershoot": 0.003
+     }
+    },
+    {
+     "method": "rk4",
+     "dt": 0.125,
+     "dLossPct": 0.001,
+     "dCrashPct": 0.001,
+     "dFatalPct": 0.001,
+     "maxSnowErr_cm": 0.0225,
+     "maxSaltErr_t": 0.054,
+     "clipEvents": 1,
+     "steps": 960,
+     "snowClip": {
+      "ev": 0,
+      "maxUndershoot_cm": 0,
+      "mass_cm": 0
+     },
+     "iceClip": {
+      "ev": 1,
+      "maxUndershoot": 0
+     }
+    },
+    {
+     "method": "rk4",
+     "dt": 0.0625,
+     "dLossPct": 0.001,
+     "dCrashPct": 0.001,
+     "dFatalPct": 0.001,
+     "maxSnowErr_cm": 0.0104,
+     "maxSaltErr_t": 0.025,
+     "clipEvents": 0,
+     "steps": 1920,
+     "snowClip": {
+      "ev": 0,
+      "maxUndershoot_cm": 0,
+      "mass_cm": 0
+     },
+     "iceClip": {
+      "ev": 0,
+      "maxUndershoot": 0
+     }
+    },
+    {
+     "method": "rk4",
+     "dt": 0.03125,
+     "dLossPct": 0,
+     "dCrashPct": 0,
+     "dFatalPct": 0,
+     "maxSnowErr_cm": 0.0059,
+     "maxSaltErr_t": 0.011,
+     "clipEvents": 0,
+     "steps": 3840,
+     "snowClip": {
+      "ev": 0,
+      "maxUndershoot_cm": 0,
+      "mass_cm": 0
+     },
+     "iceClip": {
+      "ev": 0,
+      "maxUndershoot": 0
+     }
+    },
+    {
+     "method": "rk4",
+     "dt": 0.015625,
+     "dLossPct": 0,
+     "dCrashPct": 0,
+     "dFatalPct": 0,
+     "maxSnowErr_cm": 0.0016,
+     "maxSaltErr_t": 0.004,
+     "clipEvents": 0,
+     "steps": 7680,
+     "snowClip": {
+      "ev": 0,
+      "maxUndershoot_cm": 0,
+      "mass_cm": 0
+     },
+     "iceClip": {
+      "ev": 0,
+      "maxUndershoot": 0
+     }
+    },
+    {
+     "method": "rk4",
+     "dt": 0.0078125,
+     "dLossPct": 0,
+     "dCrashPct": 0,
+     "dFatalPct": 0,
+     "maxSnowErr_cm": 0,
+     "maxSaltErr_t": 0,
+     "clipEvents": 0,
+     "steps": 15360,
+     "snowClip": {
+      "ev": 0,
+      "maxUndershoot_cm": 0,
+      "mass_cm": 0
+     },
+     "iceClip": {
+      "ev": 0,
+      "maxUndershoot": 0
+     }
+    }
+   ]
+  },
+  "severe_full": {
+   "reference": {
+    "method": "rk4",
+    "dt": 0.0078125,
+    "loss": 30.875,
+    "crashes": 99.434,
+    "fatalities": 4.375
+   },
+   "rows": [
+    {
+     "method": "euler",
+     "dt": 0.5,
+     "dLossPct": 0.61,
+     "dCrashPct": -3.347,
+     "dFatalPct": -3.294,
+     "maxSnowErr_cm": 5.7985,
+     "maxSaltErr_t": 10.848,
+     "clipEvents": 38,
+     "steps": 240,
+     "snowClip": {
+      "ev": 37,
+      "maxUndershoot_cm": 4.1114,
+      "mass_cm": 64.2017
+     },
+     "iceClip": {
+      "ev": 1,
+      "maxUndershoot": 9.563
+     }
+    },
+    {
+     "method": "euler",
+     "dt": 0.25,
+     "dLossPct": 0.329,
+     "dCrashPct": -1.084,
+     "dFatalPct": -1.058,
+     "maxSnowErr_cm": 2.3209,
+     "maxSaltErr_t": 2.466,
+     "clipEvents": 34,
+     "steps": 480,
+     "snowClip": {
+      "ev": 34,
+      "maxUndershoot_cm": 1.2779,
+      "mass_cm": 20.6495
+     },
+     "iceClip": {
+      "ev": 0,
+      "maxUndershoot": 0
+     }
+    },
+    {
+     "method": "euler",
+     "dt": 0.125,
+     "dLossPct": 0.081,
+     "dCrashPct": -0.277,
+     "dFatalPct": -0.263,
+     "maxSnowErr_cm": 0.839,
+     "maxSaltErr_t": 1.199,
+     "clipEvents": 39,
+     "steps": 960,
+     "snowClip": {
+      "ev": 39,
+      "maxUndershoot_cm": 0.6612,
+      "mass_cm": 11.2164
+     },
+     "iceClip": {
+      "ev": 0,
+      "maxUndershoot": 0
+     }
+    },
+    {
+     "method": "euler",
+     "dt": 0.0625,
+     "dLossPct": 0,
+     "dCrashPct": -0.011,
+     "dFatalPct": -0.004,
+     "maxSnowErr_cm": 0.1892,
+     "maxSaltErr_t": 0.599,
+     "clipEvents": 0,
+     "steps": 1920,
+     "snowClip": {
+      "ev": 0,
+      "maxUndershoot_cm": 0,
+      "mass_cm": 0
+     },
+     "iceClip": {
+      "ev": 0,
+      "maxUndershoot": 0
+     }
+    },
+    {
+     "method": "euler",
+     "dt": 0.03125,
+     "dLossPct": 0,
+     "dCrashPct": -0.005,
+     "dFatalPct": -0.002,
+     "maxSnowErr_cm": 0.094,
+     "maxSaltErr_t": 0.299,
+     "clipEvents": 0,
+     "steps": 3840,
+     "snowClip": {
+      "ev": 0,
+      "maxUndershoot_cm": 0,
+      "mass_cm": 0
+     },
+     "iceClip": {
+      "ev": 0,
+      "maxUndershoot": 0
+     }
+    },
+    {
+     "method": "euler",
+     "dt": 0.015625,
+     "dLossPct": 0,
+     "dCrashPct": -0.003,
+     "dFatalPct": -0.001,
+     "maxSnowErr_cm": 0.047,
+     "maxSaltErr_t": 0.149,
+     "clipEvents": 0,
+     "steps": 7680,
+     "snowClip": {
+      "ev": 0,
+      "maxUndershoot_cm": 0,
+      "mass_cm": 0
+     },
+     "iceClip": {
+      "ev": 0,
+      "maxUndershoot": 0
+     }
+    },
+    {
+     "method": "euler",
+     "dt": 0.0078125,
+     "dLossPct": 0,
+     "dCrashPct": -0.001,
+     "dFatalPct": -0.001,
+     "maxSnowErr_cm": 0.0235,
+     "maxSaltErr_t": 0.075,
+     "clipEvents": 0,
+     "steps": 15360,
+     "snowClip": {
+      "ev": 0,
+      "maxUndershoot_cm": 0,
+      "mass_cm": 0
+     },
+     "iceClip": {
+      "ev": 0,
+      "maxUndershoot": 0
+     }
+    },
+    {
+     "method": "rk4",
+     "dt": 0.5,
+     "dLossPct": 0.047,
+     "dCrashPct": -0.344,
+     "dFatalPct": -1.443,
+     "maxSnowErr_cm": 1.8835,
+     "maxSaltErr_t": 1.688,
+     "clipEvents": 40,
+     "steps": 240,
+     "snowClip": {
+      "ev": 40,
+      "maxUndershoot_cm": 1.2008,
+      "mass_cm": 21.702
+     },
+     "iceClip": {
+      "ev": 0,
+      "maxUndershoot": 0
+     }
+    },
+    {
+     "method": "rk4",
+     "dt": 0.25,
+     "dLossPct": 0.088,
+     "dCrashPct": -0.442,
+     "dFatalPct": -0.58,
+     "maxSnowErr_cm": 0.8006,
+     "maxSaltErr_t": 0.255,
+     "clipEvents": 40,
+     "steps": 480,
+     "snowClip": {
+      "ev": 40,
+      "maxUndershoot_cm": 0.635,
+      "mass_cm": 11.2762
+     },
+     "iceClip": {
+      "ev": 0,
+      "maxUndershoot": 0
+     }
+    },
+    {
+     "method": "rk4",
+     "dt": 0.125,
+     "dLossPct": 0.063,
+     "dCrashPct": -0.218,
+     "dFatalPct": -0.053,
+     "maxSnowErr_cm": 0.2229,
+     "maxSaltErr_t": 0.014,
+     "clipEvents": 0,
+     "steps": 960,
+     "snowClip": {
+      "ev": 0,
+      "maxUndershoot_cm": 0,
+      "mass_cm": 0
+     },
+     "iceClip": {
+      "ev": 0,
+      "maxUndershoot": 0
+     }
+    },
+    {
+     "method": "rk4",
+     "dt": 0.0625,
+     "dLossPct": 0,
+     "dCrashPct": 0,
+     "dFatalPct": 0,
+     "maxSnowErr_cm": 0.0128,
+     "maxSaltErr_t": 0.002,
+     "clipEvents": 0,
+     "steps": 1920,
+     "snowClip": {
+      "ev": 0,
+      "maxUndershoot_cm": 0,
+      "mass_cm": 0
+     },
+     "iceClip": {
+      "ev": 0,
+      "maxUndershoot": 0
+     }
+    },
+    {
+     "method": "rk4",
+     "dt": 0.03125,
+     "dLossPct": 0,
+     "dCrashPct": 0,
+     "dFatalPct": 0,
+     "maxSnowErr_cm": 0.0011,
+     "maxSaltErr_t": 0,
+     "clipEvents": 0,
+     "steps": 3840,
+     "snowClip": {
+      "ev": 0,
+      "maxUndershoot_cm": 0,
+      "mass_cm": 0
+     },
+     "iceClip": {
+      "ev": 0,
+      "maxUndershoot": 0
+     }
+    },
+    {
+     "method": "rk4",
+     "dt": 0.015625,
+     "dLossPct": 0,
+     "dCrashPct": 0,
+     "dFatalPct": 0,
+     "maxSnowErr_cm": 0.0003,
+     "maxSaltErr_t": 0,
+     "clipEvents": 0,
+     "steps": 7680,
+     "snowClip": {
+      "ev": 0,
+      "maxUndershoot_cm": 0,
+      "mass_cm": 0
+     },
+     "iceClip": {
+      "ev": 0,
+      "maxUndershoot": 0
+     }
+    },
+    {
+     "method": "rk4",
+     "dt": 0.0078125,
+     "dLossPct": 0,
+     "dCrashPct": 0,
+     "dFatalPct": 0,
+     "maxSnowErr_cm": 0,
+     "maxSaltErr_t": 0,
+     "clipEvents": 0,
+     "steps": 15360,
+     "snowClip": {
+      "ev": 0,
+      "maxUndershoot_cm": 0,
+      "mass_cm": 0
+     },
+     "iceClip": {
+      "ev": 0,
+      "maxUndershoot": 0
+     }
+    }
+   ]
+  },
+  "severe_none": {
+   "reference": {
+    "method": "rk4",
+    "dt": 0.0078125,
+    "loss": 47.336,
+    "crashes": 227.976,
+    "fatalities": 10.031
+   },
+   "rows": [
+    {
+     "method": "euler",
+     "dt": 0.5,
+     "dLossPct": -0.08,
+     "dCrashPct": -0.112,
+     "dFatalPct": -0.175,
+     "maxSnowErr_cm": 3.2145,
+     "maxSaltErr_t": 0,
+     "clipEvents": 341,
+     "steps": 240,
+     "snowClip": {
+      "ev": 160,
+      "maxUndershoot_cm": 0,
+      "mass_cm": 244.7465
+     },
+     "iceClip": {
+      "ev": 181,
+      "maxUndershoot": 0
+     }
+    },
+    {
+     "method": "euler",
+     "dt": 0.25,
+     "dLossPct": -0.041,
+     "dCrashPct": -0.058,
+     "dFatalPct": -0.09,
+     "maxSnowErr_cm": 1.5951,
+     "maxSaltErr_t": 0,
+     "clipEvents": 680,
+     "steps": 480,
+     "snowClip": {
+      "ev": 318,
+      "maxUndershoot_cm": 0,
+      "mass_cm": 244.9237
+     },
+     "iceClip": {
+      "ev": 362,
+      "maxUndershoot": 0
+     }
+    },
+    {
+     "method": "euler",
+     "dt": 0.125,
+     "dLossPct": -0.018,
+     "dCrashPct": -0.026,
+     "dFatalPct": -0.042,
+     "maxSnowErr_cm": 0.7854,
+     "maxSaltErr_t": 0,
+     "clipEvents": 1360,
+     "steps": 960,
+     "snowClip": {
+      "ev": 636,
+      "maxUndershoot_cm": 0,
+      "mass_cm": 244.8941
+     },
+     "iceClip": {
+      "ev": 724,
+      "maxUndershoot": 0
+     }
+    },
+    {
+     "method": "euler",
+     "dt": 0.0625,
+     "dLossPct": -0.01,
+     "dCrashPct": -0.014,
+     "dFatalPct": -0.022,
+     "maxSnowErr_cm": 0.3953,
+     "maxSaltErr_t": 0,
+     "clipEvents": 2721,
+     "steps": 1920,
+     "snowClip": {
+      "ev": 1272,
+      "maxUndershoot_cm": 0,
+      "mass_cm": 244.8498
+     },
+     "iceClip": {
+      "ev": 1449,
+      "maxUndershoot": 0
+     }
+    },
+    {
+     "method": "euler",
+     "dt": 0.03125,
+     "dLossPct": -0.005,
+     "dCrashPct": -0.007,
+     "dFatalPct": -0.011,
+     "maxSnowErr_cm": 0.2003,
+     "maxSaltErr_t": 0,
+     "clipEvents": 5442,
+     "steps": 3840,
+     "snowClip": {
+      "ev": 2544,
+      "maxUndershoot_cm": 0,
+      "mass_cm": 244.8572
+     },
+     "iceClip": {
+      "ev": 2898,
+      "maxUndershoot": 0
+     }
+    },
+    {
+     "method": "euler",
+     "dt": 0.015625,
+     "dLossPct": -0.002,
+     "dCrashPct": -0.003,
+     "dFatalPct": -0.005,
+     "maxSnowErr_cm": 0.0991,
+     "maxSaltErr_t": 0,
+     "clipEvents": 10882,
+     "steps": 7680,
+     "snowClip": {
+      "ev": 5087,
+      "maxUndershoot_cm": 0,
+      "mass_cm": 244.8609
+     },
+     "iceClip": {
+      "ev": 5795,
+      "maxUndershoot": 0
+     }
+    },
+    {
+     "method": "euler",
+     "dt": 0.0078125,
+     "dLossPct": -0.001,
+     "dCrashPct": -0.002,
+     "dFatalPct": -0.003,
+     "maxSnowErr_cm": 0.0503,
+     "maxSaltErr_t": 0,
+     "clipEvents": 21766,
+     "steps": 15360,
+     "snowClip": {
+      "ev": 10175,
+      "maxUndershoot_cm": 0,
+      "mass_cm": 244.859
+     },
+     "iceClip": {
+      "ev": 11591,
+      "maxUndershoot": 0
+     }
+    },
+    {
+     "method": "rk4",
+     "dt": 0.5,
+     "dLossPct": 0.002,
+     "dCrashPct": 0.007,
+     "dFatalPct": -0.001,
+     "maxSnowErr_cm": 0.0046,
+     "maxSaltErr_t": 0,
+     "clipEvents": 341,
+     "steps": 240,
+     "snowClip": {
+      "ev": 159,
+      "maxUndershoot_cm": 0,
+      "mass_cm": 244.9827
+     },
+     "iceClip": {
+      "ev": 182,
+      "maxUndershoot": 0
+     }
+    },
+    {
+     "method": "rk4",
+     "dt": 0.25,
+     "dLossPct": 0.001,
+     "dCrashPct": 0.003,
+     "dFatalPct": 0.003,
+     "maxSnowErr_cm": 0.0145,
+     "maxSaltErr_t": 0,
+     "clipEvents": 682,
+     "steps": 480,
+     "snowClip": {
+      "ev": 319,
+      "maxUndershoot_cm": 0,
+      "mass_cm": 244.8842
+     },
+     "iceClip": {
+      "ev": 363,
+      "maxUndershoot": 0
+     }
+    },
+    {
+     "method": "rk4",
+     "dt": 0.125,
+     "dLossPct": 0,
+     "dCrashPct": 0.001,
+     "dFatalPct": 0,
+     "maxSnowErr_cm": 0.0003,
+     "maxSaltErr_t": 0,
+     "clipEvents": 1362,
+     "steps": 960,
+     "snowClip": {
+      "ev": 637,
+      "maxUndershoot_cm": 0,
+      "mass_cm": 244.835
+     },
+     "iceClip": {
+      "ev": 725,
+      "maxUndershoot": 0
+     }
+    },
+    {
+     "method": "rk4",
+     "dt": 0.0625,
+     "dLossPct": 0,
+     "dCrashPct": 0,
+     "dFatalPct": 0,
+     "maxSnowErr_cm": 0.0028,
+     "maxSaltErr_t": 0,
+     "clipEvents": 2721,
+     "steps": 1920,
+     "snowClip": {
+      "ev": 1272,
+      "maxUndershoot_cm": 0,
+      "mass_cm": 244.8596
+     },
+     "iceClip": {
+      "ev": 1449,
+      "maxUndershoot": 0
+     }
+    },
+    {
+     "method": "rk4",
+     "dt": 0.03125,
+     "dLossPct": 0,
+     "dCrashPct": 0,
+     "dFatalPct": 0,
+     "maxSnowErr_cm": 0.0009,
+     "maxSaltErr_t": 0,
+     "clipEvents": 5442,
+     "steps": 3840,
+     "snowClip": {
+      "ev": 2544,
+      "maxUndershoot_cm": 0,
+      "mass_cm": 244.8621
+     },
+     "iceClip": {
+      "ev": 2898,
+      "maxUndershoot": 0
+     }
+    },
+    {
+     "method": "rk4",
+     "dt": 0.015625,
+     "dLossPct": 0,
+     "dCrashPct": 0,
+     "dFatalPct": 0,
+     "maxSnowErr_cm": 0.0009,
+     "maxSaltErr_t": 0,
+     "clipEvents": 10884,
+     "steps": 7680,
+     "snowClip": {
+      "ev": 5088,
+      "maxUndershoot_cm": 0,
+      "mass_cm": 244.8584
+     },
+     "iceClip": {
+      "ev": 5796,
+      "maxUndershoot": 0
+     }
+    },
+    {
+     "method": "rk4",
+     "dt": 0.0078125,
+     "dLossPct": 0,
+     "dCrashPct": 0,
+     "dFatalPct": 0,
+     "maxSnowErr_cm": 0,
+     "maxSaltErr_t": 0,
+     "clipEvents": 21766,
+     "steps": 15360,
+     "snowClip": {
+      "ev": 10175,
+      "maxUndershoot_cm": 0,
+      "mass_cm": 244.8627
+     },
+     "iceClip": {
+      "ev": 11591,
+      "maxUndershoot": 0
+     }
+    }
+   ]
+  },
+  "austerity": {
+   "reference": {
+    "method": "rk4",
+    "dt": 0.0078125,
+    "loss": 41.825,
+    "crashes": 68.953,
+    "fatalities": 3.034
+   },
+   "rows": [
+    {
+     "method": "euler",
+     "dt": 0.5,
+     "dLossPct": 0.275,
+     "dCrashPct": -1.173,
+     "dFatalPct": -1.158,
+     "maxSnowErr_cm": 2.1488,
+     "maxSaltErr_t": 2.081,
+     "clipEvents": 158,
+     "steps": 240,
+     "snowClip": {
+      "ev": 18,
+      "maxUndershoot_cm": 1.0324,
+      "mass_cm": 1.7838
+     },
+     "iceClip": {
+      "ev": 140,
+      "maxUndershoot": 2.179
+     }
+    },
+    {
+     "method": "euler",
+     "dt": 0.25,
+     "dLossPct": 0.08,
+     "dCrashPct": -0.474,
+     "dFatalPct": -0.467,
+     "maxSnowErr_cm": 1.2072,
+     "maxSaltErr_t": 1.064,
+     "clipEvents": 278,
+     "steps": 480,
+     "snowClip": {
+      "ev": 21,
+      "maxUndershoot_cm": 0.1321,
+      "mass_cm": 0.2406
+     },
+     "iceClip": {
+      "ev": 257,
+      "maxUndershoot": 0
+     }
+    },
+    {
+     "method": "euler",
+     "dt": 0.125,
+     "dLossPct": 0.041,
+     "dCrashPct": -0.237,
+     "dFatalPct": -0.233,
+     "maxSnowErr_cm": 0.6023,
+     "maxSaltErr_t": 0.516,
+     "clipEvents": 513,
+     "steps": 960,
+     "snowClip": {
+      "ev": 0,
+      "maxUndershoot_cm": 0,
+      "mass_cm": 0
+     },
+     "iceClip": {
+      "ev": 513,
+      "maxUndershoot": 0
+     }
+    },
+    {
+     "method": "euler",
+     "dt": 0.0625,
+     "dLossPct": 0.02,
+     "dCrashPct": -0.115,
+     "dFatalPct": -0.113,
+     "maxSnowErr_cm": 0.3009,
+     "maxSaltErr_t": 0.259,
+     "clipEvents": 1023,
+     "steps": 1920,
+     "snowClip": {
+      "ev": 0,
+      "maxUndershoot_cm": 0,
+      "mass_cm": 0
+     },
+     "iceClip": {
+      "ev": 1023,
+      "maxUndershoot": 0
+     }
+    },
+    {
+     "method": "euler",
+     "dt": 0.03125,
+     "dLossPct": 0.01,
+     "dCrashPct": -0.057,
+     "dFatalPct": -0.056,
+     "maxSnowErr_cm": 0.1504,
+     "maxSaltErr_t": 0.131,
+     "clipEvents": 2045,
+     "steps": 3840,
+     "snowClip": {
+      "ev": 0,
+      "maxUndershoot_cm": 0,
+      "mass_cm": 0
+     },
+     "iceClip": {
+      "ev": 2045,
+      "maxUndershoot": 0
+     }
+    },
+    {
+     "method": "euler",
+     "dt": 0.015625,
+     "dLossPct": 0.005,
+     "dCrashPct": -0.029,
+     "dFatalPct": -0.028,
+     "maxSnowErr_cm": 0.0752,
+     "maxSaltErr_t": 0.065,
+     "clipEvents": 4087,
+     "steps": 7680,
+     "snowClip": {
+      "ev": 0,
+      "maxUndershoot_cm": 0,
+      "mass_cm": 0
+     },
+     "iceClip": {
+      "ev": 4087,
+      "maxUndershoot": 0
+     }
+    },
+    {
+     "method": "euler",
+     "dt": 0.0078125,
+     "dLossPct": 0.002,
+     "dCrashPct": -0.014,
+     "dFatalPct": -0.014,
+     "maxSnowErr_cm": 0.0376,
+     "maxSaltErr_t": 0.033,
+     "clipEvents": 8172,
+     "steps": 15360,
+     "snowClip": {
+      "ev": 0,
+      "maxUndershoot_cm": 0,
+      "mass_cm": 0
+     },
+     "iceClip": {
+      "ev": 8172,
+      "maxUndershoot": 0
+     }
+    },
+    {
+     "method": "rk4",
+     "dt": 0.5,
+     "dLossPct": 0.004,
+     "dCrashPct": -0.113,
+     "dFatalPct": -0.009,
+     "maxSnowErr_cm": 0.1253,
+     "maxSaltErr_t": 0.02,
+     "clipEvents": 153,
+     "steps": 240,
+     "snowClip": {
+      "ev": 21,
+      "maxUndershoot_cm": 0.1135,
+      "mass_cm": 0.1766
+     },
+     "iceClip": {
+      "ev": 132,
+      "maxUndershoot": 0.054
+     }
+    },
+    {
+     "method": "rk4",
+     "dt": 0.25,
+     "dLossPct": 0.001,
+     "dCrashPct": -0.002,
+     "dFatalPct": -0.003,
+     "maxSnowErr_cm": 0.0195,
+     "maxSaltErr_t": 0.019,
+     "clipEvents": 257,
+     "steps": 480,
+     "snowClip": {
+      "ev": 0,
+      "maxUndershoot_cm": 0,
+      "mass_cm": 0
+     },
+     "iceClip": {
+      "ev": 257,
+      "maxUndershoot": 0
+     }
+    },
+    {
+     "method": "rk4",
+     "dt": 0.125,
+     "dLossPct": -0.001,
+     "dCrashPct": 0.005,
+     "dFatalPct": 0.005,
+     "maxSnowErr_cm": 0.0091,
+     "maxSaltErr_t": 0.001,
+     "clipEvents": 511,
+     "steps": 960,
+     "snowClip": {
+      "ev": 0,
+      "maxUndershoot_cm": 0,
+      "mass_cm": 0
+     },
+     "iceClip": {
+      "ev": 511,
+      "maxUndershoot": 0
+     }
+    },
+    {
+     "method": "rk4",
+     "dt": 0.0625,
+     "dLossPct": 0,
+     "dCrashPct": 0.001,
+     "dFatalPct": 0.001,
+     "maxSnowErr_cm": 0.0038,
+     "maxSaltErr_t": 0.003,
+     "clipEvents": 1023,
+     "steps": 1920,
+     "snowClip": {
+      "ev": 0,
+      "maxUndershoot_cm": 0,
+      "mass_cm": 0
+     },
+     "iceClip": {
+      "ev": 1023,
+      "maxUndershoot": 0
+     }
+    },
+    {
+     "method": "rk4",
+     "dt": 0.03125,
+     "dLossPct": 0,
+     "dCrashPct": 0,
+     "dFatalPct": 0,
+     "maxSnowErr_cm": 0.0018,
+     "maxSaltErr_t": 0.001,
+     "clipEvents": 2043,
+     "steps": 3840,
+     "snowClip": {
+      "ev": 0,
+      "maxUndershoot_cm": 0,
+      "mass_cm": 0
+     },
+     "iceClip": {
+      "ev": 2043,
+      "maxUndershoot": 0
+     }
+    },
+    {
+     "method": "rk4",
+     "dt": 0.015625,
+     "dLossPct": 0,
+     "dCrashPct": 0,
+     "dFatalPct": 0,
+     "maxSnowErr_cm": 0.0013,
+     "maxSaltErr_t": 0.001,
+     "clipEvents": 4085,
+     "steps": 7680,
+     "snowClip": {
+      "ev": 0,
+      "maxUndershoot_cm": 0,
+      "mass_cm": 0
+     },
+     "iceClip": {
+      "ev": 4085,
+      "maxUndershoot": 0
+     }
+    },
+    {
+     "method": "rk4",
+     "dt": 0.0078125,
+     "dLossPct": 0,
+     "dCrashPct": 0,
+     "dFatalPct": 0,
+     "maxSnowErr_cm": 0,
+     "maxSaltErr_t": 0,
+     "clipEvents": 8170,
+     "steps": 15360,
+     "snowClip": {
+      "ev": 0,
+      "maxUndershoot_cm": 0,
+      "mass_cm": 0
+     },
+     "iceClip": {
+      "ev": 8170,
+      "maxUndershoot": 0
+     }
+    }
+   ]
+  }
+ },
+ "limiterCompare": {
+  "baseline": {
+   "clamped": {
+    "loss": 33.353,
+    "crashes": 137.829,
+    "fatalities": 6.065
+   },
+   "limited": {
+    "loss": 33.353,
+    "crashes": 137.829,
+    "fatalities": 6.065
+   },
+   "dLossPct": 0,
+   "dCrashPct": 0
+  },
+  "severe_full": {
+   "clamped": {
+    "loss": 30.9,
+    "crashes": 99.159,
+    "fatalities": 4.364
+   },
+   "limited": {
+    "loss": 30.9,
+    "crashes": 99.159,
+    "fatalities": 4.364
+   },
+   "dLossPct": 0,
+   "dCrashPct": 0
+  },
+  "severe_none": {
+   "clamped": {
+    "loss": 47.328,
+    "crashes": 227.917,
+    "fatalities": 10.027
+   },
+   "limited": {
+    "loss": 47.328,
+    "crashes": 227.917,
+    "fatalities": 10.027
+   },
+   "dLossPct": 0,
+   "dCrashPct": 0
+  },
+  "austerity": {
+   "clamped": {
+    "loss": 41.842,
+    "crashes": 68.789,
+    "fatalities": 3.027
+   },
+   "limited": {
+    "loss": 41.842,
+    "crashes": 68.789,
+    "fatalities": 3.027
+   },
+   "dLossPct": 0,
+   "dCrashPct": 0
+  }
+ },
+ "teacup": {
+  "dt": 0.125,
+  "maxAbsErr": 5.974726491331239e-9,
+  "theoreticalOrder": "O(dt^4) ~ 1.93e-6"
+ }
+}

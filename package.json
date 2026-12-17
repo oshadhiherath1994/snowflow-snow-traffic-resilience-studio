@@ -1,6 +1,6 @@
 {
   "name": "snowflow-sd-tool-2",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
   "type": "module",
   "description": "SnowFlow — Snow-Traffic Resilience Studio (Tool 2). A friendlier, light-themed System Dynamics tool for winter-road traffic resilience, calibrated on the updated expressway dataset. React + Node + C++ engine, PySD-grounded. Zero npm dependencies.",

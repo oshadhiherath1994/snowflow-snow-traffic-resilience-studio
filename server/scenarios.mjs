@@ -14,7 +14,7 @@ export const SCENARIOS = [
   { id: "baseline", label: "Baseline season", group: "Reference", description: "Default winter season with moderate prevention.", scenario: {} },
   { id: "severe_no_policy", label: "Severe storm — no prevention", group: "Stress", description: "Harsh, cold, snowy season with prevention switched off.",
     scenario: { storm_intensity: 2.2, base_temperature: -4, salting_plowing_capacity: 0, warning_policy_gain: 0, closure_policy_gain: 0, speed_limit_policy: 90 } },
-  { id: "severe_costoptimal", label: "Severe storm — cost-optimal prevention", group: "Stress", description: "Same harsh season with a balanced, affordable prevention bundle.",
+  { id: "severe_costoptimal", label: "Severe storm — intermediate prevention", group: "Stress", description: "Same harsh season with a balanced, intermediate-intensity prevention bundle.",
     scenario: { storm_intensity: 2.2, base_temperature: -4, salting_plowing_capacity: 50, warning_policy_gain: 0.7, closure_policy_gain: 0.4, speed_limit_policy: 60, snow_fence_clearance: 3, winter_equip_subsidy: 0.5 } },
   { id: "severe_prevention", label: "Severe storm — aggressive prevention", group: "Stress", description: "Same harsh season with the full prevention toolkit engaged.",
     scenario: { storm_intensity: 2.2, base_temperature: -4, salting_plowing_capacity: 80, warning_policy_gain: 1, closure_policy_gain: 1, speed_limit_policy: 50, snow_fence_clearance: 5, winter_equip_subsidy: 1 } },
@@ -24,7 +24,7 @@ export const SCENARIOS = [
   // ---- economic / monetary-loss scenarios ----
   { id: "budget_cut", label: "💸 Austerity — winter budget cut", group: "Economic", description: "De-icing budget and equipment subsidy slashed during a tough season — exposes the monetary cost of under-investment.",
     scenario: { winter_maintenance_budget_share: 0.05, winter_equip_subsidy: 0, salting_plowing_capacity: 10, storm_intensity: 1.7, base_temperature: -3 } },
-  { id: "cost_optimal", label: "💰 Cost-optimal prevention", group: "Economic", description: "A balanced, affordable bundle that targets the best loss-avoided per dollar spent.",
+  { id: "cost_optimal", label: "🧭 Intermediate prevention", group: "Economic", description: "A balanced, intermediate-intensity bundle at the knee of the loss-avoided curve.",
     scenario: { salting_plowing_capacity: 50, warning_policy_gain: 0.7, closure_policy_gain: 0.4, snow_fence_clearance: 3, winter_equip_subsidy: 0.5, winter_maintenance_budget_share: 0.5, storm_intensity: 1.7, base_temperature: -3 } },
   { id: "max_prevention", label: "🛡️ Maximum prevention", group: "Economic", description: "Everything maxed — safest, but the most expensive operating posture.",
     scenario: { salting_plowing_capacity: 100, warning_policy_gain: 1, closure_policy_gain: 1, snow_fence_clearance: 5, winter_equip_subsidy: 1, winter_maintenance_budget_share: 1, storm_intensity: 1.7, base_temperature: -3 } },

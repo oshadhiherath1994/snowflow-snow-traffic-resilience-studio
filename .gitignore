@@ -14,3 +14,4 @@ engine/cpp/build/
 # The dev clip was a watermarked stock preview and must not be redistributed.
 client/assets/winter-road-highway.mp4
 client/assets/*.mov
+__pycache__/
