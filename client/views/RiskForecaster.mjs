@@ -1,5 +1,5 @@
 // RiskForecaster.mjs — the data-driven RISK forecaster. "Risk" is the dataset's
-// target: the 3-hour speed difference (snow − normal, km/h). A gradient-boosting
+// target: the 3-hour speed difference (snow − normal, km/h). The deployed default ridge (regularised linear) forecaster, with a selectable gradient-boosting
 // model (incl. time-of-day) predicts it from the conditions you set, explains the
 // drivers, shows the 3-hour build-up, the daily pattern, and its honest accuracy.
 import { html, useState, useEffect, useMemo, useFetch, api, fmt, cx } from "../lib/core.mjs";
@@ -63,7 +63,7 @@ export function RiskForecaster() {
       <//>
 
       <div style=${{ display: "flex", flexDirection: "column", gap: 16 }}>
-        <${Card} title="Forecast risk (3 hours ahead)" subtitle=${busy ? "updating…" : "gradient-boosting model on the updated dataset"}>
+        <${Card} title="Forecast risk (3 hours ahead)" subtitle=${busy ? "updating…" : "gradient-boosting model (ridge is the deployed default) on the updated dataset"}>
           ${result ? html`<div class="stat-row">
             <${Stat} label="Speed difference (risk)" value=${fmt(result.speedDiff, 1)} unit="km/h vs normal" color=${rc}
               hint="The model's risk: negative = slower than normal. This is the dataset's target variable." />
@@ -91,11 +91,11 @@ export function RiskForecaster() {
         </div>
 
         <div class="grid cols-2">
-          <${Card} title="Model quality" subtitle="Honest out-of-sample accuracy (5-fold cross-validation)">
+          <${Card} title="Model quality" subtitle="In-distribution accuracy (shuffled 5-fold cross-validation)">
             <div class="stat-row">
               <${Stat} label="Cross-validated R²" value=${fmt(m.metrics.cvR2, 2)} color="#0284c7" hint=${`gradient boosting, ${m.nTrees} trees`} />
               <${Stat} label="Typical error" value=${`±${fmt(m.metrics.cvMAE, 1)}`} unit="km/h" hint="mean absolute error" />
-              <${Stat} label="vs linear model" value=${fmt(m.metrics.linearCvR2, 2)} unit="R²" hint="the nonlinear model improves on plain regression" />
+              <${Stat} label="vs linear model" value=${fmt(m.metrics.linearCvR2, 2)} unit="R²" hint="under leave-one-storm-out the ridge (regularised linear) model is the deployed default and the more accurate forecaster" />
             </div>
             <p class="tiny muted" style=${{ marginTop: 8 }}>Target: ${m.target}. ${m.note}</p>
           <//>

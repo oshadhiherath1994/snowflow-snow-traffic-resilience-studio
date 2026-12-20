@@ -22,9 +22,9 @@ export const SCENARIOS = [
   { id: "speed_only", label: "Speed management only", group: "Policy", description: "Lower limits & warnings, no extra plowing or investment.",
     scenario: { speed_limit_policy: 50, warning_policy_gain: 1, salting_plowing_capacity: 20 } },
   // ---- economic / monetary-loss scenarios ----
-  { id: "budget_cut", label: "💸 Austerity — winter budget cut", group: "Economic", description: "De-icing budget and equipment subsidy slashed during a tough season — exposes the monetary cost of under-investment.",
+  { id: "budget_cut", label: "💸 Austerity — winter budget cut", group: "Economic", description: "Plow/salt capacity cut to a trickle (alongside a slashed de-icing budget and equipment subsidy) during a tough season — the collapse is driven almost entirely by the capacity cut, exposing the monetary cost of under-investment.",
     scenario: { winter_maintenance_budget_share: 0.05, winter_equip_subsidy: 0, salting_plowing_capacity: 10, storm_intensity: 1.7, base_temperature: -3 } },
-  { id: "cost_optimal", label: "🧭 Intermediate prevention", group: "Economic", description: "A balanced, intermediate-intensity bundle at the knee of the loss-avoided curve.",
+  { id: "cost_optimal", label: "🧭 Intermediate prevention", group: "Economic", description: "A balanced, intermediate-intensity bundle that captures most of the achievable loss reduction and safety gain.",
     scenario: { salting_plowing_capacity: 50, warning_policy_gain: 0.7, closure_policy_gain: 0.4, snow_fence_clearance: 3, winter_equip_subsidy: 0.5, winter_maintenance_budget_share: 0.5, storm_intensity: 1.7, base_temperature: -3 } },
   { id: "max_prevention", label: "🛡️ Maximum prevention", group: "Economic", description: "Everything maxed — safest, but the most expensive operating posture.",
     scenario: { salting_plowing_capacity: 100, warning_policy_gain: 1, closure_policy_gain: 1, snow_fence_clearance: 5, winter_equip_subsidy: 1, winter_maintenance_budget_share: 1, storm_intensity: 1.7, base_temperature: -3 } },

@@ -118,7 +118,7 @@ export function useSize() {
 // ---------- source catalogue (data & literature behind each page) ----------
 const S = {
   dataset: { label: "Project dataset — updated expressway obs. (n=740, OLS R²=0.44)", url: null },
-  gbm: { label: "Gradient-boosting risk model (5-fold CV, R²=0.46)", url: null },
+  gbm: { label: "Gradient-boosting risk model (shuffled 5-fold R²=0.45, LOSO R²=0.21)", url: null },
   alirezaei: { label: "Alirezaei 2017 (Systems)", url: "https://doi.org/10.3390/systems5010006" },
   du: { label: "Du 2026 (Adv. Control Appl.)", url: "https://doi.org/10.1002/adc2.70044" },
   hong: { label: "Hong & Yun 2024 (PLoS ONE)", url: "https://doi.org/10.1371/journal.pone.0303605" },

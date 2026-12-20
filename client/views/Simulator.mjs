@@ -159,7 +159,7 @@ export function Simulator() {
       </div>
 
       <div style=${{ display: "flex", flexDirection: "column", gap: 16 }}>
-        <div class="callout"><span class="ico">💡</span><p>This is a what-if playground for winter road policy. Slide the dials on the left (like how much salt to spread or how fast to plough), press <strong>Run</strong>, and watch how safety, accidents and costs change across the season — the dotted line shows the "do nothing extra" baseline for comparison.</p></div>
+        <div class="callout"><span class="ico">💡</span><p>This is a what-if playground for winter road policy. Slide the dials on the left (like how much salt to spread or how fast to plough), press <strong>Run</strong>, and watch how safety, accidents and costs change across the season — the dotted line shows the baseline-season run for comparison.</p></div>
         ${!result ? html`<${Card}><${Loader} label="Running baseline…" /><//>` : html`
           <${Card} title="Season outcomes" subtitle=${`Engine: ${result.engine.toUpperCase()} · ${result.t.length} steps · season ${horizon} days`}>
             <div class="stat-row">
@@ -213,7 +213,7 @@ export function Simulator() {
           </div>
 
           ${series.economic_loss && html`<div class="callout"><span class="ico">💰</span><p>Prevention spending pays for itself: ${lossAvoided != null && lossAvoided > 0
-            ? html`this scenario avoids <strong>$${fmt(lossAvoided, 1)}M</strong> of season economic loss versus the do-nothing baseline — money saved on crashes, congestion and lost mobility that dwarfs the cost of salt and ploughing.`
+            ? html`this scenario avoids <strong>$${fmt(lossAvoided, 1)}M</strong> of season economic loss versus the baseline-season run — money saved on crashes, congestion and lost mobility that dwarfs the cost of salt and ploughing.`
             : html`each dollar of de-icing and ploughing buys down crash, congestion and lost-mobility costs — compare a prevention scenario against the baseline to see the loss avoided.`}</p></div>`}
 
           ${series.economic_loss && html`<${Card} title="Economic loss over time" subtitle="Total monetary loss per day ($M/day) — crashes, congestion, lost mobility and climate damage combined">
@@ -284,7 +284,7 @@ export function Simulator() {
           </div>
           <div class="insight-card good">
             <h4>Calibration</h4>
-            <p>Speed-loss and accident-risk auxiliaries are calibrated on the updated expressway dataset by ordinary least squares (<strong>R² = 0.44</strong>), complemented by a gradient-boosting risk model (<strong>R² = 0.46</strong>). Treat the coefficients as calibrated priors.</p>
+            <p>Speed-loss and accident-risk auxiliaries are calibrated on the updated expressway dataset by ordinary least squares (<strong>R² = 0.44</strong>), complemented by a ridge forecaster (the deployed default, <strong>R² = 0.34</strong> under leave-one-storm-out). Treat the coefficients as calibrated priors.</p>
           </div>
           <div class="insight-card warn">
             <h4>Economic loss</h4>

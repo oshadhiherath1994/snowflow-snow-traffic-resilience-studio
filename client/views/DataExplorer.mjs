@@ -14,7 +14,7 @@ const SURFACE_LABELS = {
   bare: "Bare",
   dry_snow: "Dry snow",
   wet_snow: "Wet snow",
-  packed: "Packed snow",
+  packed: "Compacted snow",
   ice: "Ice",
 };
 
