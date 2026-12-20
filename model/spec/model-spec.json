@@ -1100,8 +1100,8 @@
       },
       {
         "name": "fatality/severity mix",
-        "value": "~24% fatal, 57% serious, 19% minor",
-        "rationale": "Ihueze(2018) crash-severity split for fatality_accrual (region-adjust as needed)."
+        "value": "deployed fatal share = 0.04 (assumed, see Sec. III-B); Ihueze (2018) regional crash-severity split (24% fatal / 57% serious / 19% minor) is region-adjustable CONTEXT only, not the deployed value",
+        "rationale": "fatality_accrual uses the assumed fatal share 0.04 (not estimated from this corridor); Ihueze (2018) severity split is cited as region-adjustable context, not the deployed parameter."
       },
       {
         "name": "weather-related crash share baseline",
