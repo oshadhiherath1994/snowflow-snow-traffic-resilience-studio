@@ -1,7 +1,7 @@
 // Revision-3 SD analysis. Extends revision_analysis/sd_analysis.mjs:
 //  - 2024-USD re-denominated ledger (model24.mjs), NHTSA-revised net-of-congestion costs
 //  - Monte-Carlo uncertainty now samples ALL literature-informed/assumed scalars
-//    (16 sampled quantities incl. the exposure scale, rho, and the crash-cost
+//    (18 sampled quantities incl. the exposure scale, rho, and the crash-cost
 //    components with their dependence on the fatal share) with explicit,
 //    per-parameter ranges
 //  - agency operating cost (salt + treatment) -> net benefit + break-even

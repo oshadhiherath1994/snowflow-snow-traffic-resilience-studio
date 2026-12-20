@@ -22,8 +22,11 @@ Paths are repo-relative: run each script from inside this `analysis/` folder.
 Cross-engine parity (Section V-E) is checked separately by
 `../pysd-reference/validate.py` (requires PySD).
 
-Requirements: Python 3.11+ with numpy, pandas, scikit-learn, matplotlib,
-openpyxl; Node.js ≥ 18; PySD 3.x for the parity check.
+Requirements: Python 3.11 with the exact versions pinned in `../requirements.txt`
+(numpy 2.4.0, pandas 2.3.3, scikit-learn 1.8.0, matplotlib 3.10.8, openpyxl 3.1.5)
+and PySD 3.14.3 for the parity check; Node.js ≥ 18 (validated on 24.15.0) for the
+JavaScript engine. Install the Python set with `pip install -r ../requirements.txt`.
+Pinning scikit-learn matters: the Table 7 forecaster metrics are refit by it.
 
 Seeds are fixed throughout; the Monte-Carlo and Sobol runs use the mulberry32
 generator seeded in-script, so output is bit-for-bit reproducible.

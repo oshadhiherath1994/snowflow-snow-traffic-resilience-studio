@@ -1,0 +1,12 @@
+# Pinned Python dependencies for the SnowFlow analysis and PySD parity scripts.
+# These are the exact versions used to generate the shipped results and the
+# Table 7 forecaster metrics (see Section III-G of the paper). Install with:
+#   pip install -r requirements.txt
+# The JavaScript engine (engine/js, server/, client/) needs only Node.js >= 18
+# (validated on 24.15.0); its float trajectories are deterministic across Node versions.
+numpy==2.4.0
+pandas==2.3.3
+scikit-learn==1.8.0
+openpyxl==3.1.5
+matplotlib==3.10.8
+pysd==3.14.3
