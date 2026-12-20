@@ -200,6 +200,14 @@ export function StockFlowDiagram() {
   const selRef = sel ? (allNodes[sel]?.ref || (data.flows.find((f) => f.id === sel))) : null;
   const selKind = sel ? (stockNodes[sel] ? "stock" : auxNodes[sel] ? "auxiliary" : "flow") : null;
   const selProv = sel ? provBy[sel] : null;
+  // Stocks carry no equation string in the spec (they integrate their flows); derive one so
+  // every element reveals an equation when clicked.
+  const flowLabelOf = (fid) => { const f = data.flows.find((x) => x.id === fid); return f ? f.label : fid; };
+  const stockEquation = (ref) => {
+    const terms = [...(ref.inflows || []).map((fid) => "+ " + flowLabelOf(fid)), ...(ref.outflows || []).map((fid) => "− " + flowLabelOf(fid))];
+    return `d(${ref.label})/dt =\n    ${terms.length ? terms.join("\n    ") : "(integrates its flows)"}`;
+  };
+  const eqText = selRef ? (selRef.eq || (selKind === "stock" ? stockEquation(selRef) : null)) : null;
   const shortCite = (r) => `${(r.authors || "").split(";")[0].split(",")[0].trim()} ${r.year}`;
 
   function StockBox(n) {
@@ -240,11 +248,13 @@ export function StockFlowDiagram() {
         <div class="legend" style=${{ marginBottom: 8 }}><${Badge} color=${allNodes[sel]?.color || "#64748b"}>${selKind}<//></div>
         <h3 style=${{ fontSize: 14 }}>${selRef.label}</h3>
         <p class="sub" style=${{ marginTop: 2 }}>${selRef.unit ? `unit: ${selRef.unit}` : "dimensionless"} · baseline ${valOf(sel)}</p>
-        ${selRef.eq && html`<div style=${{ marginTop: 8 }}><div class="lever-group-title">Equation</div>
-          <code style=${{ display: "block", whiteSpace: "pre-wrap", lineHeight: 1.5, padding: "8px 10px" }}>${selRef.eq}</code></div>`}
-        ${selProv && html`<div style=${{ marginTop: 8 }}><div class="lever-group-title">Source</div>
-          <div class="pill-list" style=${{ marginBottom: 4 }}>${(selProv.refs || []).map((k) => refMap[k]).filter(Boolean).map((r) => html`<a key=${r.key} class="badge" style=${{ textDecoration: "none" }} href=${r.url} target="_blank" rel="noreferrer">${shortCite(r)}</a>`)}${selProv.data && html`<${Badge} color="#16a34a">dataset<//>`}</div>
-          <p class="prose tiny muted" style=${{ margin: 0 }}>${selProv.note}</p></div>`}
+        ${eqText && html`<div style=${{ marginTop: 8 }}><div class="lever-group-title">Equation</div>
+          <code translate="no" class="notranslate" style=${{ display: "block", whiteSpace: "pre-wrap", lineHeight: 1.5, padding: "8px 10px" }}>${eqText}</code></div>`}
+        <div style=${{ marginTop: 8 }}><div class="lever-group-title">Source</div>
+          ${selProv ? html`<div><div class="pill-list" style=${{ marginBottom: 4 }}>${(selProv.refs || []).map((k) => refMap[k]).filter(Boolean).map((r) => html`<a key=${r.key} class="badge" style=${{ textDecoration: "none" }} href=${r.url} target="_blank" rel="noreferrer">${shortCite(r)}</a>`)}${selProv.data && html`<${Badge} color="#16a34a">dataset<//>`}</div>
+            <p class="prose tiny muted" style=${{ margin: 0 }}>${selProv.note}</p></div>`
+          : html`<p class="prose tiny muted" style=${{ margin: 0 }}>Declared in the released model specification (<code translate="no">model/spec/model-spec.json</code>) and the parameter table; a structural relation with no single external literature citation.</p>`}
+        </div>
         <button class="btn ghost" style=${{ marginTop: 12 }} onClick=${() => setSel(null)}>Clear</button>
       </div>` : html`<${Empty}>Click a stock, valve or helper variable to inspect it.<//>`}
     <//>

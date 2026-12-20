@@ -79,6 +79,8 @@ export function RiskForecaster() {
             <${Stat} label="Speed difference (risk)" value=${fmt(result.speedDiff, 1)} unit="km/h vs normal" color=${rc}
               hint="The model's risk: negative = slower than normal. This is the dataset's target variable." />
             <${Stat} label="Risk index" value=${fmt(result.riskIndex, 0)} unit=${`/100 · ${result.band}`} color=${rc} />
+            <${Stat} label="Traffic resilience" value=${fmt(Math.max(0, 100 - result.riskIndex), 0)} unit="/100 speed kept" color=${rc}
+              hint="Speed-retention index: the same 3-hour speed-difference target on a 0–100 scale where 100 = free-flow speed retained and 0 ≈ a 30 km/h slow-down." />
             ${result.residBand ? html`<${Stat} label="Calibrated 90% range" value=${`${fmt(result.residBand.lo, 1)} … ${fmt(result.residBand.hi, 1)}`} unit=${`km/h · ${result.residBand.mode}`}
               hint="Empirical 5th–95th percentile leave-one-storm-out residual band for this road-surface mode (deployed ridge audit)." />` : ""}
             <${Stat} label="Surface" value=${SURFACE_LABEL[inputs.surface] || inputs.surface} />

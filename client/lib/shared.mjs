@@ -12,8 +12,10 @@ export function Card({ title, subtitle, right, children, className }) {
 }
 
 export function Stat({ label, value, unit, color, hint }) {
+  // stat-value carries numbers/units: translate="no" keeps them untouched when the
+  // interface is machine-translated (only labels/prose are translated).
   return html`<div class="stat" title=${hint || ""}>
-    <div class="stat-value" style=${color ? { color } : null}>${value}${unit && html`<span class="stat-unit"> ${unit}</span>`}</div>
+    <div class="stat-value notranslate" translate="no" style=${color ? { color } : null}>${value}${unit && html`<span class="stat-unit"> ${unit}</span>`}</div>
     <div class="stat-label">${label}</div>
   </div>`;
 }
@@ -37,7 +39,7 @@ export function Lever({ def, value, onChange, disabled }) {
   return html`<label class=${cx("lever", disabled && "lever-off")}>
     <div class="lever-top">
       <span class="lever-label" title=${def.description || ""}>${def.label}</span>
-      <span class="lever-val">${fmt(v, 2)} <span class="lever-unit">${def.unit || ""}</span></span>
+      <span class="lever-val notranslate" translate="no">${fmt(v, 2)} <span class="lever-unit">${def.unit || ""}</span></span>
     </div>
     <input type="range" min=${def.min} max=${def.max} step=${def.step || (def.max - def.min) / 100}
       value=${v} disabled=${disabled}

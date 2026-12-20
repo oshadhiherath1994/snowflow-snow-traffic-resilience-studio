@@ -48,6 +48,10 @@ export function About() {
         <strong>resilience</strong> — how quickly the road network recovers a safe state after a storm. Treat its
         outputs as a strategic <strong>forecast of plausible outcomes</strong> under different policies, not a
         precise day-ahead prediction.</p>
+        <p class="tiny muted">All monetary read-outs across the studio — crash cost, economic loss, cost breakdown, and
+        avoided-loss figures in the Overview, Policy Simulator, Scenario Analysis and Safety views — are denominated in
+        <strong>2024 USD</strong> (NHTSA DOT HS 812 013, 2015 edition, net of the congestion component, CPI-adjusted by the
+        factor 1.4386).</p>
       </div>
 
       ${submodels.length > 0 && html`<div class="legend" style=${{ marginTop: 12 }}>
@@ -67,9 +71,10 @@ export function About() {
           plausible but consistent with observed winter-crash dynamics.</p>
           <p>Quantitative behaviour is <strong>PySD-grounded</strong>: the continuous-time formulation mirrors a
           PySD reference translation of the equations, which anchors integration semantics, units, and
-          steady-state behaviour. The interactive tool runs the same equations through two interchangeable
-          engines — a native <strong>C++</strong> engine for speed and a portable <strong>JavaScript</strong>
-          engine for the browser — that are cross-checked against the PySD reference.</p>
+          steady-state behaviour. The interactive tool runs the same equations through a portable
+          <strong>JavaScript</strong> engine (the browser default) and, <strong>when it is compiled on the host</strong>,
+          a native <strong>C++</strong> engine used for speed — both cross-checked against the PySD reference; the top
+          bar shows which engine is active.</p>
         </div>
       <//>
 
@@ -79,7 +84,8 @@ export function About() {
           <code>htm</code> tagged-template library and Plotly/D3 for visualisation. The backend is a
           <strong>Node.js</strong> server built on the standard library only (no framework dependencies),
           which serves the model spec, scenario presets, and simulation endpoints.</p>
-          <p>Numerical integration is performed by a compiled <strong>C++ engine</strong>, with the
+          <p>Numerical integration runs in a portable <strong>JavaScript</strong> engine by default, with an optional
+          compiled <strong>C++ engine</strong> used for speed when available, and the
           <strong>PySD reference</strong> translation used to verify equivalence. The structural parameters
           were fitted against the updated project dataset; the re-calibrated macro relationships achieve a coefficient
           of determination of <strong>R² = 0.44</strong> — a moderate fit appropriate for a strategic,
