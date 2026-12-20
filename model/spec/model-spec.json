@@ -1096,7 +1096,7 @@
       {
         "name": "crash cost values (2024 USD, net of congestion)",
         "value": "avg 117,000 per crash (deployed); component basis fatality 2,004,000; injury-crash 77,000; PDO crash 10,000 (2024 USD; from 2010-USD 1,393,196 / 32,197 per injured person / 3,972 per PDO vehicle x CPI 1.4386)",
-        "rationale": "NHTSA DOT HS 812 013 (Blincoe et al. 2015 revised), 2024 USD net of the congestion component; monetizes accidents into the economy outflow."
+        "rationale": "NHTSA DOT HS 812 013 (Blincoe et al. 2015 revised), 2024 USD net of the congestion component; monetizes accidents into the economy outflow. Superseded by the 2019-data edition DOT HS 813 403 (Blincoe et al. 2023), which yields a materially identical basis (~0.11M vs 0.117M per crash, within the uncertainty band); the deployed value is retained."
       },
       {
         "name": "fatality/severity mix",
