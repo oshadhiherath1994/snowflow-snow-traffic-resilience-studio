@@ -202,12 +202,12 @@ export function SafetyExplorer() {
 
   return html`<div class="view">
     <div class="callout"><span class="ico">💡</span><p>This view maps how <strong>two driving conditions combine</strong> to set road safety. Pick two factors for the floor of the 3D landscape, choose a safety score for the height, and watch where safety peaks or drops away. Drag to rotate, or switch to the flat heatmap view.</p></div>
-    <div class="callout"><span class="ico">💰</span><p><strong>Safety is money.</strong> Every dip in this safety surface translates into more crashes, delay and lost mobility. The <strong>Scenario Analysis</strong> tab puts a dollar figure on it — a severe winter costs roughly <strong>$33M/season</strong> with no prevention versus <strong>~$21M</strong> when winter operations are funded.</p></div>
+    <div class="callout"><span class="ico">💰</span><p><strong>Safety is money.</strong> Every dip in this safety surface translates into more crashes, delay and lost mobility. The <strong>Scenario Analysis</strong> tab puts a dollar figure on it — a severe winter costs roughly <strong>$45M/season</strong> (2024 USD) with no prevention versus <strong>~$30M</strong> when winter operations are funded.</p></div>
 
     <div class="grid sidebar">
       <!-- ----- control column ----- -->
       <div style=${{ display: "flex", flexDirection: "column", gap: 16 }}>
-        <${Card} title="Safety presets" subtitle="One-click setups that recreate the study's Fig.7 panels">
+        <${Card} title="Safety presets" subtitle="One-click setups that recreate the car-following safety surfaces of Du et al.">
           <div class="btn-row">
             ${presets.length
               ? presets.map((p) => html`<button key=${p.id} class="btn secondary"
