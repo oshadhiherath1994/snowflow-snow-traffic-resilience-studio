@@ -260,7 +260,7 @@
       "step": 0.01,
       "lever": false,
       "group": "Constants",
-      "description": "Fraction of winter crashes that are fatal (Ihueze 2018 severity mix, region-adjusted)."
+      "description": "Fraction of winter crashes that are fatal; assumed (see Sec. III-B), not estimated from this corridor."
     },
     {
       "id": "vkt_scale",
@@ -462,7 +462,7 @@
       "outflows": [
         "climate_relaxation"
       ],
-      "description": "Exogenous climate baseline in slow equilibrium — a steady climate forcing inflow balanced by a relaxation outflow holds it near 0.30; it raises heavy-snow frequency and infrastructure damage. The transport-emissions feedback has been removed from the model."
+      "description": "Exogenous climate baseline in slow equilibrium — a steady climate forcing inflow balanced by a relaxation outflow holds it near 0.30; it raises heavy-snow frequency and infrastructure damage."
     },
     {
       "id": "cumulative_fatalities",

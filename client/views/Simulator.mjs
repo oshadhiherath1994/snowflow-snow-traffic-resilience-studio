@@ -175,7 +175,7 @@ export function Simulator() {
               <${Stat} label="Min friction μ" value=${fmt(kpis.minFriction, 2)} unit="grip (0–1)" color=${COLORS.c} />
               ${kpis.economicLoss != null && html`<${Stat} label="Season economic loss" value=${`$${fmt(kpis.economicLoss, 1)}M`} unit="total monetary loss" color=${COLORS.d}
                 hint=${baseKpis?.economicLoss != null ? `baseline $${fmt(baseKpis.economicLoss, 1)}M` : ""} />`}
-              ${kpis.mobilityLoss != null && html`<${Stat} label="Lost-mobility cost" value=${`$${fmt(kpis.mobilityLoss, 1)}M`} unit="travel-delay loss" color=${COLORS.a} />`}
+              ${kpis.mobilityLoss != null && html`<${Stat} label="Lost-mobility cost" value=${`$${fmt(kpis.mobilityLoss, 1)}M`} unit="of cancelled trips" color=${COLORS.a} />`}
             </div>
           <//>
 
