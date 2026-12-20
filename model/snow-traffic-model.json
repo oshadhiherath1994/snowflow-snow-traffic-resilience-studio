@@ -479,7 +479,7 @@
     },
     {
       "id": "accumulated_delay",
-      "label": "Accumulated travel delay",
+      "label": "Accumulated delay",
       "unit": "k veh-h",
       "init": "0",
       "min": 0,

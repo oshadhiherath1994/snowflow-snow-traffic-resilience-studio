@@ -135,7 +135,7 @@
     },
     {
       "id": "accumulated_delay",
-      "label": "Accumulated travel delay",
+      "label": "Accumulated delay",
       "unit": "k veh-h",
       "group": "traffic_exposure",
       "inflows": [
