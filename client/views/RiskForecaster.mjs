@@ -1,13 +1,20 @@
 // RiskForecaster.mjs — the data-driven RISK forecaster. "Risk" is the dataset's
-// target: the 3-hour speed difference (snow − normal, km/h). The deployed default ridge (regularised linear) forecaster, with a selectable gradient-boosting
-// model (incl. time-of-day) predicts it from the conditions you set, explains the
-// drivers, shows the 3-hour build-up, the daily pattern, and its honest accuracy.
+// target: the 3-hour speed difference (snow − normal, km/h). The deployed default
+// ridge (regularised linear) forecaster — with a selectable gradient-boosting model
+// (incl. time-of-day) — predicts it from the conditions you set, explains the drivers,
+// shows the 3-hour build-up with a calibrated mode-conditional band, the daily pattern,
+// and both forecasters' audited shuffled-5-fold and leave-one-storm-out accuracy.
 import { html, useState, useEffect, useMemo, useFetch, api, fmt, cx } from "../lib/core.mjs";
 import { Card, Stat, Lever, Plot, Segmented, Loader, ErrorBox, Badge, Empty } from "../lib/shared.mjs";
 
 const GRID = { gridcolor: "rgba(15,23,42,0.08)", zerolinecolor: "rgba(15,23,42,0.20)" };
 const riskColor = (idx) => (idx < 15 ? "#16a34a" : idx < 35 ? "#65a30d" : idx < 60 ? "#d97706" : "#e11d48");
-const SURFACE_LABEL = { bare: "Bare / wet", dry_snow: "Dry snow", wet_snow: "Wet snow", packed: "Packed snow", ice: "Ice" };
+const SURFACE_LABEL = { bare: "Bare / wet", dry_snow: "Dry snow", wet_snow: "Wet snow", packed: "Compacted snow", ice: "Frozen" };
+const TH = { textAlign: "left", padding: "6px 8px", borderBottom: "2px solid rgba(15,23,42,0.15)", color: "#475569", fontWeight: 600 };
+const THn = { ...TH, textAlign: "right" };
+const TD = { padding: "6px 8px", borderBottom: "1px solid rgba(15,23,42,0.08)" };
+const TDn = { ...TD, textAlign: "right", fontVariantNumeric: "tabular-nums" };
+const DEP = { marginLeft: 6, padding: "1px 6px", borderRadius: 6, background: "#dbeafe", color: "#1e40af", fontSize: 11, fontWeight: 600 };
 
 export function RiskForecaster() {
   const meta = useFetch("/risk/meta");
@@ -52,6 +59,10 @@ export function RiskForecaster() {
 
     <div class="grid sidebar">
       <${Card} title="Conditions & forecast" subtitle="Adjust, and the forecast updates live">
+        <div class="lever-group-title">Forecaster model</div>
+        <${Segmented} value=${inputs.model || "ridge"} onChange=${(v) => set("model", v)}
+          options=${(m.models || []).map((o) => ({ value: o.id, label: o.id === "ridge" ? "Ridge · default" : "Gradient boosting" }))} />
+        <p class="tiny muted">Ridge is the deployed default (best transfer to an unseen storm); gradient boosting fits the training distribution more closely but transfers worse.</p>
         <div class="lever-group-title">Road surface</div>
         <${Segmented} value=${inputs.surface} onChange=${(v) => set("surface", v)}
           options=${surfaceField.options.map((o) => ({ value: o, label: SURFACE_LABEL[o] || o }))} />
@@ -63,11 +74,13 @@ export function RiskForecaster() {
       <//>
 
       <div style=${{ display: "flex", flexDirection: "column", gap: 16 }}>
-        <${Card} title="Forecast risk (3 hours ahead)" subtitle=${busy ? "updating…" : "gradient-boosting model (ridge is the deployed default) on the updated dataset"}>
+        <${Card} title="Forecast risk (3 hours ahead)" subtitle=${busy ? "updating…" : (inputs.model === "gbm" ? "gradient-boosting ensemble (selected; ridge is the deployed default)" : "ridge forecaster — the deployed default")}>
           ${result ? html`<div class="stat-row">
             <${Stat} label="Speed difference (risk)" value=${fmt(result.speedDiff, 1)} unit="km/h vs normal" color=${rc}
               hint="The model's risk: negative = slower than normal. This is the dataset's target variable." />
             <${Stat} label="Risk index" value=${fmt(result.riskIndex, 0)} unit=${`/100 · ${result.band}`} color=${rc} />
+            ${result.residBand ? html`<${Stat} label="Calibrated 90% range" value=${`${fmt(result.residBand.lo, 1)} … ${fmt(result.residBand.hi, 1)}`} unit=${`km/h · ${result.residBand.mode}`}
+              hint="Empirical 5th–95th percentile leave-one-storm-out residual band for this road-surface mode (deployed ridge audit)." />` : ""}
             <${Stat} label="Surface" value=${SURFACE_LABEL[inputs.surface] || inputs.surface} />
             <${Stat} label="Time" value=${`${String(inputs.hour).padStart(2, "0")}:00`} hint="hour of day (a model input)" />
           </div>` : html`<${Loader} />`}
@@ -91,13 +104,22 @@ export function RiskForecaster() {
         </div>
 
         <div class="grid cols-2">
-          <${Card} title="Model quality" subtitle="In-distribution accuracy (shuffled 5-fold cross-validation)">
-            <div class="stat-row">
-              <${Stat} label="Cross-validated R²" value=${fmt(m.metrics.cvR2, 2)} color="#0284c7" hint=${`gradient boosting, ${m.nTrees} trees`} />
-              <${Stat} label="Typical error" value=${`±${fmt(m.metrics.cvMAE, 1)}`} unit="km/h" hint="mean absolute error" />
-              <${Stat} label="vs linear model" value=${fmt(m.metrics.linearCvR2, 2)} unit="R²" hint="under leave-one-storm-out the ridge (regularised linear) model is the deployed default and the more accurate forecaster" />
+          <${Card} title="Forecaster accuracy (both models)" subtitle="Audited R² · MAE — shuffled 5-fold (in-distribution) vs leave-one-storm-out (transfer to an unseen storm)">
+            <div style=${{ overflowX: "auto" }}>
+              <table style=${{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
+                <thead><tr>
+                  <th style=${TH}>Forecaster</th><th style=${THn}>Shuffled 5-fold<br/>R² · MAE</th><th style=${THn}>Leave-one-storm-out<br/>R² · MAE</th>
+                </tr></thead>
+                <tbody>
+                  ${(m.models || []).map((mo) => html`<tr>
+                    <td style=${TD}>${mo.label}${mo.deployed ? html`<span style=${DEP}>deployed</span>` : ""}</td>
+                    <td style=${TDn}>${fmt(mo.shuffled5_R2, 2)} · ${fmt(mo.shuffled5_MAE, 1)}</td>
+                    <td style=${TDn}><strong>${fmt(mo.loso_R2, 2)}</strong> · ${fmt(mo.loso_MAE, 1)}</td>
+                  </tr>`)}
+                </tbody>
+              </table>
             </div>
-            <p class="tiny muted" style=${{ marginTop: 8 }}>Target: ${m.target}. ${m.note}</p>
+            <p class="tiny muted" style=${{ marginTop: 8 }}>Ridge leads under leave-one-storm-out (0.34 vs 0.21) — why it is deployed as default; the ensemble fits the training distribution more closely (0.45 vs 0.41 shuffled) but transfers worse. Target: ${m.target}. ${m.note}</p>
           <//>
           <${Card} title="What matters most" subtitle="Feature importance — note that time of day carries real signal">
             <div style=${{ height: 230 }}><${Plot} data=${importanceTrace}
@@ -111,7 +133,7 @@ export function RiskForecaster() {
               data=${[{ type: "bar", x: m.hourlyPattern.map((h) => h.hour), y: m.hourlyPattern.map((h) => h.meanSpeedDiff), marker: { color: m.hourlyPattern.map((h) => riskColor(Math.max(0, -h.meanSpeedDiff / 30 * 100))) } }]}
               layout=${{ xaxis: { title: "hour of day", dtick: 3, ...GRID }, yaxis: { title: "mean speed difference (km/h)", ...GRID } }} /></div>
           <//>
-          <${Card} title="Predicted vs observed" subtitle=${`Cross-validated fit · R² = ${fmt(m.metrics.cvR2, 2)}`}>
+          <${Card} title="Predicted vs observed" subtitle=${`Gradient-boosting in-distribution fit · shuffled-5-fold R² = ${fmt(m.metrics.cvR2, 2)}`}>
             <div style=${{ height: 240 }}><${Plot}
               data=${[
                 { x: m.predObs.map((p) => p.obs), y: m.predObs.map((p) => p.pred), mode: "markers", type: "scattergl", marker: { size: 5, color: "#0284c7", opacity: 0.5 }, name: "points" },

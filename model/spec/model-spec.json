@@ -956,7 +956,7 @@
       },
       {
         "name": "crash_cost",
-        "meaning": "= fatal*1.4M + injury*37524 + PDO*17875 (2010 USD, Alirezaei). Drains economy.",
+        "meaning": "= accidents * avg_cost_per_crash (0.117 M USD per crash, 2024 USD; severity-weighted, net of the NHTSA congestion component; Blincoe et al. 2015 revised, CPI-adjusted). Drains economy.",
         "depends_on": [
           "accidents"
         ]
@@ -1094,9 +1094,9 @@
         "rationale": "Li(2026) multiplicative hazard scoring, scaled x100 for the 0-100 Safety Level."
       },
       {
-        "name": "crash cost values (2010 USD)",
-        "value": "fatality 1,400,000; injury 37,524; PDO crash 17,875; property 13,836; occupancy 1.63",
-        "rationale": "Alirezaei(2017)/NHTSA; monetizes accidents into the economy outflow."
+        "name": "crash cost values (2024 USD, net of congestion)",
+        "value": "avg 117,000 per crash (deployed); component basis fatality 2,004,000; injury-crash 77,000; PDO crash 10,000 (2024 USD; from 2010-USD 1,393,196 / 32,197 per injured person / 3,972 per PDO vehicle x CPI 1.4386)",
+        "rationale": "NHTSA DOT HS 812 013 (Blincoe et al. 2015 revised), 2024 USD net of the congestion component; monetizes accidents into the economy outflow."
       },
       {
         "name": "fatality/severity mix",

@@ -13,6 +13,17 @@ const RIDGE = JSON.parse(readFileSync(join(here, "..", "model/ridge-model.json")
 const MODELS = { gbm: GBM, ridge: RIDGE };
 const meta = (f) => GBM.featureMeta[f];
 
+// Calibrated 5th-95th percentile leave-one-storm-out residual bands of the deployed
+// ridge model, per road-surface mode (analysis/ridge_diag.json; reported in the paper).
+// The risk view presents every prediction with the band for its road-surface mode.
+const RESID_BANDS = {
+  bare:     { mode: "no snow flag", p5: -6.4,  p95: 5.7 },
+  dry_snow: { mode: "dry snow",     p5: -17.6, p95: 7.9 },
+  wet_snow: { mode: "wet snow",     p5: -17.8, p95: 7.8 },
+  packed:   { mode: "compacted",    p5: -14.0, p95: 10.5 },
+  ice:      { mode: "frozen",       p5: -9.7,  p95: 4.6 },
+};
+
 // Friendly, user-facing inputs surfaced in the Risk Forecaster.
 export const FIELDS = [
   { key: "snowfallNow", label: "Snowfall now", unit: "mm/h", min: 0, max: 9, step: 0.1, default: 0 },
@@ -86,7 +97,10 @@ export function predict(inp = {}) {
     return { hour: h, speedDiff: round(sd, 2), riskIndex: round(riskIndex(sd), 1) };
   });
 
-  return { model: mdl.kind, speedDiff: round(speedDiff, 2), riskIndex: round(idx, 1), band: riskBand(idx), contributions, horizon };
+  const rb = RESID_BANDS[inp.surface] || RESID_BANDS.bare;
+  const residBand = { mode: rb.mode, p5: rb.p5, p95: rb.p95, lo: round(speedDiff + rb.p5, 1), hi: round(speedDiff + rb.p95, 1) };
+
+  return { model: mdl.kind, speedDiff: round(speedDiff, 2), riskIndex: round(idx, 1), band: riskBand(idx), residBand, contributions, horizon };
 }
 
 // Aggregate raw feature importances into friendly groups (GBM only).
@@ -115,9 +129,14 @@ export function riskMeta() {
     // honest accuracy for both deployed models: shuffled-5-fold (in-distribution)
     // and leave-one-storm-out (transfer to an unseen storm)
     metrics: { ...GBM.metrics, gbm: { shuffled5_R2: 0.45, loso_R2: 0.21, loso_MAE: 4.5 }, ridge: RIDGE.metrics },
+    // Both forecasters with their audited R2/MAE under shuffled 5-fold (in-distribution)
+    // and leave-one-storm-out (transfer), matching the paper's cross-validation audit.
     models: [
-      { id: "ridge", label: "Ridge (transfer-robust, default)" },
-      { id: "gbm", label: "Gradient boosting (in-season fit)" },
+      { id: "ridge", label: "Ridge (regularised linear)", deployed: true,
+        shuffled5_R2: RIDGE.metrics.shuffled5_R2, shuffled5_MAE: 3.9,
+        loso_R2: RIDGE.metrics.loso_pooled_R2, loso_MAE: RIDGE.metrics.loso_pooled_MAE },
+      { id: "gbm", label: "Gradient boosting (200 depth-3 trees)", deployed: false,
+        shuffled5_R2: 0.45, shuffled5_MAE: 3.8, loso_R2: 0.21, loso_MAE: 4.5 },
     ],
     importance: groupedImportance(),
     hourlyPattern: GBM.hourlyPattern,
