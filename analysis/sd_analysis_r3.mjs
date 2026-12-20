@@ -164,7 +164,7 @@ const condBudget = { n: sel.length, pearson: +pear(sel.map((d) => d.b), sel.map(
 // ---------- 2) Monte-Carlo uncertainty: ALL assumed/literature scalars ----------
 const POSTURES = {
   "No prevention": { storm_intensity: 2.2, base_temperature: -4, salting_plowing_capacity: 0, warning_policy_gain: 0, closure_policy_gain: 0, speed_limit_policy: 90 },
-  "Cost-optimal": { storm_intensity: 2.2, base_temperature: -4, salting_plowing_capacity: 50, warning_policy_gain: 0.7, closure_policy_gain: 0.4, speed_limit_policy: 60, snow_fence_clearance: 3, winter_equip_subsidy: 0.5 },
+  "Intermediate": { storm_intensity: 2.2, base_temperature: -4, salting_plowing_capacity: 50, warning_policy_gain: 0.7, closure_policy_gain: 0.4, speed_limit_policy: 60, snow_fence_clearance: 3, winter_equip_subsidy: 0.5 },
   "Full prevention": { storm_intensity: 2.2, base_temperature: -4, salting_plowing_capacity: 80, warning_policy_gain: 1, closure_policy_gain: 1, speed_limit_policy: 50, snow_fence_clearance: 5, winter_equip_subsidy: 1 },
 };
 
@@ -211,7 +211,7 @@ for (const [name, scnBase] of Object.entries(POSTURES)) {
 // paired differences within draws
 const diff = {}, rankStable = { preserved: 0 };
 for (const k of ["loss", "crashes", "fatalities"]) {
-  for (const pair of [["No prevention", "Full prevention"], ["No prevention", "Cost-optimal"], ["Cost-optimal", "Full prevention"]]) {
+  for (const pair of [["No prevention", "Full prevention"], ["No prevention", "Intermediate"], ["Intermediate", "Full prevention"]]) {
     const d = perDraw[pair[0]][k].map((v, i) => v - perDraw[pair[1]][k][i]);
     diff[`${k}: ${pair[0]} - ${pair[1]}`] = { median: +q(d, 0.5).toFixed(2), p5: +q(d, 0.05).toFixed(2), p95: +q(d, 0.95).toFixed(2) };
   }
@@ -226,20 +226,20 @@ for (let i = 0; i < NMC; i++) {
 const netBenefit = { gross: { median: +q(be, 0.5).toFixed(1), p5: +q(be, 0.05).toFixed(1), p95: +q(be, 0.95).toFixed(1) },
   deltaOpex: { median: +q(perDraw["Full prevention"].opex.map((v, i) => v - perDraw["No prevention"].opex[i]), 0.5).toFixed(2) },
   net: { median: +q(net, 0.5).toFixed(1), p5: +q(net, 0.05).toFixed(1), p95: +q(net, 0.95).toFixed(1) } };
-// incremental: full vs cost-optimal
+// incremental: full vs intermediate
 const netInc = [], dLossInc = [];
 for (let i = 0; i < NMC; i++) {
-  const g = perDraw["Cost-optimal"].loss[i] - perDraw["Full prevention"].loss[i];
-  const dop = perDraw["Full prevention"].opex[i] - perDraw["Cost-optimal"].opex[i];
+  const g = perDraw["Intermediate"].loss[i] - perDraw["Full prevention"].loss[i];
+  const dop = perDraw["Full prevention"].opex[i] - perDraw["Intermediate"].opex[i];
   dLossInc.push(g); netInc.push(g - dop);
 }
 netBenefit.incremental = { gross: { median: +q(dLossInc, 0.5).toFixed(2), p5: +q(dLossInc, 0.05).toFixed(2), p95: +q(dLossInc, 0.95).toFixed(2) },
   net: { median: +q(netInc, 0.5).toFixed(2), p5: +q(netInc, 0.05).toFixed(2), p95: +q(netInc, 0.95).toFixed(2) },
-  deltaOpex: { median: +q(perDraw["Full prevention"].opex.map((v, i) => v - perDraw["Cost-optimal"].opex[i]), 0.5).toFixed(2) } };
+  deltaOpex: { median: +q(perDraw["Full prevention"].opex.map((v, i) => v - perDraw["Intermediate"].opex[i]), 0.5).toFixed(2) } };
 // posture-ordering stability across draws (loss)
 let ok = 0;
 for (let i = 0; i < NMC; i++) {
-  if (perDraw["No prevention"].loss[i] > perDraw["Cost-optimal"].loss[i] && perDraw["Cost-optimal"].loss[i] > perDraw["Full prevention"].loss[i]) ok++;
+  if (perDraw["No prevention"].loss[i] > perDraw["Intermediate"].loss[i] && perDraw["Intermediate"].loss[i] > perDraw["Full prevention"].loss[i]) ok++;
 }
 rankStable.preserved = ok / NMC;
 

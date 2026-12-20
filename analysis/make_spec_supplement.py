@@ -64,11 +64,11 @@ L.append(r"\noindent\textbf{Integration.} start $=" + str(tm.get("start")) + r"$
 
 # ---- Parameters ----
 L.append(r"\section*{1.\quad Parameters}")
-L.append(r"\begin{longtable}{p{4.2cm}p{1.5cm}p{1.7cm}p{1.3cm}p{4.7cm}}")
+L.append(r"\begin{longtable}{p{4.2cm}p{1.5cm}p{1.9cm}p{1.3cm}p{4.5cm}}")
 L.append(r"\toprule \textbf{ID} & \textbf{Value} & \textbf{Unit} & \textbf{Range} & \textbf{Description} \\ \midrule \endhead")
 for p in m["params"]:
     rng = f"{p.get('min','')}--{p.get('max','')}" if p.get('min') is not None else ""
-    L.append(" & ".join([idfmt(p["id"]), esc(p.get("value")), esc(p.get("unit")),
+    L.append(" & ".join([idfmt(p["id"]), esc(p.get("value")), esc(p.get("unit")).replace("/", "/"+r"\allowbreak{}"),
                          esc(rng), esc(p.get("description", ""))]) + r" \\")
 L.append(r"\bottomrule \end{longtable}")
 

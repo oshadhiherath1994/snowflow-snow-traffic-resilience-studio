@@ -25,7 +25,7 @@
       "category": "Extreme condition",
       "name": "Severe storm with no prevention collapses safety",
       "pass": true,
-      "detail": "min safety 15.2 (<35), peak hazard 1.00 (>0.8)"
+      "detail": "min safety 15.3 (<35), peak hazard 1.00 (>0.8)"
     },
     {
       "category": "Policy response",
@@ -73,7 +73,7 @@
       "category": "Cross-engine",
       "name": "JS engine matches the PySD reference trajectory",
       "pass": true,
-      "detail": "worst relative deviation 4.06% across 9 variables"
+      "detail": "worst relative deviation 4.04% across 9 variables"
     }
   ],
   "behaviorReproduction": {
@@ -130,8 +130,8 @@
   },
   "sensitivity": {
     "outcomeNote": "Mean safety level (0–100) and season-total accidents when each lever is moved from its minimum to its maximum, all else at default.",
-    "baselineSafety": 77.16276335900112,
-    "baselineAccidents": 137.81332681249987,
+    "baselineSafety": 77.16898093236215,
+    "baselineAccidents": 137.82924206250024,
     "items": [
       {
         "id": "salting_plowing_capacity",
@@ -139,12 +139,12 @@
         "unit": "lane-km/h",
         "min": 0,
         "max": 100,
-        "safetyLow": 37.23433966181062,
-        "safetyHigh": 82.26305660770032,
-        "safetySwing": 45.0287169458897,
-        "accidentsLow": 47.566059312499995,
-        "accidentsHigh": 140.63231399999998,
-        "accidentsSwing": 93.06625468749999
+        "safetyLow": 37.24096364412071,
+        "safetyHigh": 82.26803141935484,
+        "safetySwing": 45.02706777523413,
+        "accidentsLow": 47.580857812500156,
+        "accidentsHigh": 140.65135506250002,
+        "accidentsSwing": 93.07049724999986
       },
       {
         "id": "base_temperature",
@@ -152,12 +152,12 @@
         "unit": "C",
         "min": -8,
         "max": 6,
-        "safetyLow": 66.54726549115509,
-        "safetyHigh": 88.93208483558782,
-        "safetySwing": 22.384819344432728,
-        "accidentsLow": 149.78084624999994,
-        "accidentsHigh": 128.78772037500016,
-        "accidentsSwing": -20.993125874999777
+        "safetyLow": 66.55510512903223,
+        "safetyHigh": 88.93621698751292,
+        "safetySwing": 22.381111858480693,
+        "accidentsLow": 149.77004200000016,
+        "accidentsHigh": 128.84432768750008,
+        "accidentsSwing": -20.925714312500077
       },
       {
         "id": "storm_intensity",
@@ -165,12 +165,12 @@
         "unit": "x",
         "min": 0,
         "max": 2.5,
-        "safetyLow": 85.73688260353791,
-        "safetyHigh": 68.42924076795002,
-        "safetySwing": -17.307641835587887,
-        "accidentsLow": 139.52353993749998,
-        "accidentsHigh": 117.15580887500003,
-        "accidentsSwing": -22.367731062499942
+        "safetyLow": 85.74267746722165,
+        "safetyHigh": 68.43567609677424,
+        "safetySwing": -17.30700137044741,
+        "accidentsLow": 139.53415037500005,
+        "accidentsHigh": 117.17247150000006,
+        "accidentsSwing": -22.361678874999996
       },
       {
         "id": "speed_limit_policy",
@@ -178,12 +178,12 @@
         "unit": "km/h",
         "min": 30,
         "max": 90,
-        "safetyLow": 78.71138133922997,
-        "safetyHigh": 77.1451315265349,
-        "safetySwing": -1.5662498126950766,
-        "accidentsLow": 118.13255893749992,
-        "accidentsHigh": 138.06948368750008,
-        "accidentsSwing": 19.93692475000016
+        "safetyLow": 78.71581311342352,
+        "safetyHigh": 77.15137228199798,
+        "safetySwing": -1.564440831425543,
+        "accidentsLow": 118.18038343750011,
+        "accidentsHigh": 138.08239162500007,
+        "accidentsSwing": 19.90200818749996
       },
       {
         "id": "desired_speed",
@@ -191,12 +191,12 @@
         "unit": "km/h",
         "min": 50,
         "max": 110,
-        "safetyLow": 77.81002629448498,
-        "safetyHigh": 77.16276335900112,
-        "safetySwing": -0.6472629354838659,
-        "accidentsLow": 121.29552437500014,
-        "accidentsHigh": 137.81332681249987,
-        "accidentsSwing": 16.517802437499725
+        "safetyLow": 77.81543617793972,
+        "safetyHigh": 77.16898093236215,
+        "safetySwing": -0.6464552455775703,
+        "accidentsLow": 121.34779731250005,
+        "accidentsHigh": 137.82924206250024,
+        "accidentsSwing": 16.481444750000193
       },
       {
         "id": "warning_policy_gain",
@@ -204,12 +204,12 @@
         "unit": "gain 0-1",
         "min": 0,
         "max": 1,
-        "safetyLow": 77.03469823204979,
-        "safetyHigh": 77.28548661914674,
-        "safetySwing": 0.2507883870969465,
-        "accidentsLow": 147.41302349999987,
-        "accidentsHigh": 129.992292375,
-        "accidentsSwing": -17.42073112499986
+        "safetyLow": 77.04172734339242,
+        "safetyHigh": 77.29100475546312,
+        "safetySwing": 0.24927741207069687,
+        "accidentsLow": 147.42491493749984,
+        "accidentsHigh": 130.00915912500005,
+        "accidentsSwing": -17.415755812499782
       },
       {
         "id": "snow_fence_clearance",
@@ -217,25 +217,12 @@
         "unit": "m",
         "min": 0.75,
         "max": 5,
-        "safetyLow": 77.11329522788772,
-        "safetyHigh": 77.33222322996885,
-        "safetySwing": 0.21892800208112817,
-        "accidentsLow": 148.11529737500007,
-        "accidentsHigh": 117.50956750000002,
-        "accidentsSwing": -30.60572987500005
-      },
-      {
-        "id": "winter_equip_subsidy",
-        "label": "Winter-equipment subsidy / mandate",
-        "unit": "coverage 0-1",
-        "min": 0,
-        "max": 1,
-        "safetyLow": 77.16276335900112,
-        "safetyHigh": 77.16276383350684,
-        "safetySwing": 4.7450572537854896e-7,
-        "accidentsLow": 137.81332681249987,
-        "accidentsHigh": 123.02939531249989,
-        "accidentsSwing": -14.78393149999998
+        "safetyLow": 77.11962672216441,
+        "safetyHigh": 77.33808939125916,
+        "safetySwing": 0.2184626690947482,
+        "accidentsLow": 148.1060687499999,
+        "accidentsHigh": 117.57256800000006,
+        "accidentsSwing": -30.533500749999845
       },
       {
         "id": "winter_maintenance_budget_share",
@@ -243,12 +230,25 @@
         "unit": "fraction",
         "min": 0,
         "max": 1,
-        "safetyLow": 77.16276335900112,
-        "safetyHigh": 77.16276335900112,
+        "safetyLow": 77.16898093236215,
+        "safetyHigh": 77.16898093236215,
         "safetySwing": 0,
-        "accidentsLow": 137.81332681249987,
-        "accidentsHigh": 137.81332681249987,
+        "accidentsLow": 137.82924206250024,
+        "accidentsHigh": 137.82924206250024,
         "accidentsSwing": 0
+      },
+      {
+        "id": "winter_equip_subsidy",
+        "label": "Winter-equipment subsidy / mandate",
+        "unit": "coverage 0-1",
+        "min": 0,
+        "max": 1,
+        "safetyLow": 77.16898093236215,
+        "safetyHigh": 77.16898093236215,
+        "safetySwing": 0,
+        "accidentsLow": 137.82924206250024,
+        "accidentsHigh": 123.02118106250015,
+        "accidentsSwing": -14.808061000000095
       },
       {
         "id": "closure_policy_gain",
@@ -256,22 +256,22 @@
         "unit": "gain 0-1",
         "min": 0,
         "max": 1,
-        "safetyLow": 77.16276335900112,
-        "safetyHigh": 77.16276335900112,
+        "safetyLow": 77.16898093236215,
+        "safetyHigh": 77.16898093236215,
         "safetySwing": 0,
-        "accidentsLow": 137.81332681249987,
-        "accidentsHigh": 137.81332681249987,
+        "accidentsLow": 137.82924206250024,
+        "accidentsHigh": 137.82924206250024,
         "accidentsSwing": 0
       }
     ]
   },
   "convergence": {
     "eulerSelf": {
-      "worst": 0.0002794651299796809,
+      "worst": 0.00029140317482239736,
       "where": "accumulated_delay"
     },
     "eulerVsRk4": {
-      "worst": 0.0005666884680875104,
+      "worst": 0.0005907521406518751,
       "where": "accumulated_delay"
     },
     "pass": true
@@ -279,37 +279,37 @@
   "crossEngine": {
     "available": true,
     "reference": "PySD (Euler)",
-    "worstRel": 0.0406,
+    "worstRel": 0.0404,
     "pass": true,
     "perVariable": [
       {
         "variable": "snow_on_road",
-        "maxAbs": 0.1095,
-        "rel": 0.0406
+        "maxAbs": 0.1088,
+        "rel": 0.0404
       },
       {
         "variable": "black_ice_mass",
-        "maxAbs": 0.2945,
+        "maxAbs": 0.2934,
         "rel": 0.0017
       },
       {
         "variable": "friction_mu",
-        "maxAbs": 0.0033,
-        "rel": 0.0033
+        "maxAbs": 0.0032,
+        "rel": 0.0032
       },
       {
         "variable": "safety_level",
-        "maxAbs": 1.0809,
+        "maxAbs": 1.0742,
         "rel": 0.0115
       },
       {
         "variable": "accidents",
         "maxAbs": 0.005,
-        "rel": 0.0036
+        "rel": 0.0035
       },
       {
         "variable": "salt_inventory",
-        "maxAbs": 0.1199,
+        "maxAbs": 0.1195,
         "rel": 0.0002
       },
       {
@@ -319,7 +319,7 @@
       },
       {
         "variable": "economy",
-        "maxAbs": 0.0012,
+        "maxAbs": 0.0017,
         "rel": 0
       },
       {

@@ -755,7 +755,7 @@
       {
         "name": "economy",
         "unit": "million USD/yr GDP (regional)",
-        "initial": "15000",
+        "initial": "21600",
         "meaning": "Regional economic activity / available funds. Inflow = GDP growth; outflows = crash cost, congestion cost, climate damage. Funds road-safety budget, vehicle conditions, infrastructure (authoritative Economy node)."
       },
       {
@@ -846,7 +846,7 @@
       {
         "name": "fatality_accrual",
         "into_or_outof": "cumulative_fatalities",
-        "meaning": "INFLOW = accidents * fatality_share (~0.24 serious-fatal mix, Ihueze) * avg_fatalities_per_fatal_crash."
+        "meaning": "INFLOW = accidents * fatality_share (0.04 assumed, see Sec. III-B) * avg_fatalities_per_fatal_crash."
       }
     ],
     "auxiliaries": [
