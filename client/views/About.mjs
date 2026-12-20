@@ -51,7 +51,8 @@ export function About() {
         <p class="tiny muted">All monetary read-outs across the studio — crash cost, economic loss, cost breakdown, and
         avoided-loss figures in the Overview, Policy Simulator, Scenario Analysis and Safety views — are denominated in
         <strong>2024 USD</strong> (NHTSA DOT HS 812 013, 2015 edition, net of the congestion component, CPI-adjusted by the
-        factor 1.4386).</p>
+        factor 1.4386; superseded by the 2019-data edition DOT HS 813 403, which gives a materially identical basis, so the
+        deployed value is unchanged).</p>
       </div>
 
       ${submodels.length > 0 && html`<div class="legend" style=${{ marginTop: 12 }}>
