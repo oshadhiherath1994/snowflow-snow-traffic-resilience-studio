@@ -250,6 +250,7 @@ const DECOMP = {
   "baseline": {},
   "austerity (preset: capacity 10 + budget 5% + storm 1.7x)": { winter_maintenance_budget_share: 0.05, winter_equip_subsidy: 0, salting_plowing_capacity: 10, storm_intensity: 1.7, base_temperature: -3 },
   "capacity-only cut (10 lane-km/h, same storm)": { salting_plowing_capacity: 10, winter_equip_subsidy: 0, storm_intensity: 1.7, base_temperature: -3 },
+  "matched-weather control (storm 1.7x, -3C, all defaults)": { storm_intensity: 1.7, base_temperature: -3 },
   "budget-only cut (5%, same storm)": { winter_maintenance_budget_share: 0.05, winter_equip_subsidy: 0, storm_intensity: 1.7, base_temperature: -3 },
   "budget-only cut, long harsh season (storm 2.2x, capacity 80)": { winter_maintenance_budget_share: 0.05, salting_plowing_capacity: 80, storm_intensity: 2.2, base_temperature: -4 },
   "same but budget 40% (control)": { winter_maintenance_budget_share: 0.4, salting_plowing_capacity: 80, storm_intensity: 2.2, base_temperature: -4 },

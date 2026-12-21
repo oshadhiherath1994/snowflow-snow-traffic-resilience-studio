@@ -272,7 +272,7 @@
       "step": 0.5,
       "lever": false,
       "group": "Constants",
-      "description": "Daily vehicle-kilometres of the modelled corridor network at full exposure; converts crash rates per Mveh-km into crashes/day."
+      "description": "Daily vehicle-kilometres of the modelled corridor network at full exposure (a nominal corridor scale, sampled 3.5-6.5 in the Monte Carlo); converts crash rates per Mveh-km into crashes/day."
     },
     {
       "id": "rho_fatal",
@@ -416,7 +416,7 @@
       "outflows": [
         "economic_loss"
       ],
-      "description": "Regional economic activity / available funds; drained by crash, congestion and climate costs; funds the safety budget (authoritative Economy node)."
+      "description": "Regional economic activity / available funds; drained by crash, congestion and climate costs; funds the safety budget (authoritative Economy node). The initial 21,600 M USD/yr is a nominal regional-activity scale, not a prefectural account."
     },
     {
       "id": "infrastructure_condition",
